@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StudyAxiom Classroom Deck — Class 9 & 10 Maths & Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070c14;
+      --surface: #0f1726;
+      --surface-hi: #162238;
+      --ink: #f8fafc;
+      --ink-muted: #cbd5e1;
+      --border: #2c3e5e;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --amber: #facc15;
+      --coral: #fb7185;
+      --purple: #c084fc;
+      /* TV-first typography scale for 55" 4K TV viewed from 16–20 ft */
+      --t-display: clamp(2.5rem, 4.3vw, 4.6rem);
+      --t-head: clamp(1.95rem, 3.1vw, 3.4rem);
+      --t-sub: clamp(1.3rem, 1.95vw, 2.15rem);
+      --t-body: clamp(1.2rem, 1.7vw, 1.9rem);
+      --t-label: clamp(0.92rem, 1.1vw, 1.25rem);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Top Control Bar (iPad touch friendly >= 44px targets) */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.45rem 1.15rem;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 0.55rem;
+      border: 2px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: var(--t-label);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-pill:hover {
+      background: var(--cyan);
+      color: #041019;
+    }
+
+    .crumb-text {
+      font-size: var(--t-label);
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      min-height: 44px;
+      padding: 0.32rem 0.78rem;
+      border-radius: 0.55rem;
+      border: 2px solid var(--border);
+      background: var(--surface-hi);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.88rem, 1vw, 1.12rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--cyan); }
+    .btn:active { transform: scale(0.97); }
+    .btn.is-active {
+      background: var(--cyan);
+      color: #041019;
+      border-color: var(--cyan);
+    }
+    .btn.is-pen-active {
+      background: var(--amber);
+      color: #141002;
+      border-color: var(--amber);
+    }
+    .btn.is-primary {
+      background: var(--green);
+      color: #03150a;
+      border-color: var(--green);
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      padding: 0.05rem 0.35rem;
+      border-radius: 0.3rem;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Slide Stage */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 1rem 1.35rem;
+      display: grid;
+      overflow: hidden;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.05fr);
+      gap: 1.2rem;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .slide-grid.hide-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .slide-grid.hide-card .card-panel {
+      display: none;
+    }
+
+    /* Left Visual / Video / Maths Canvas Panel */
+    .visual-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.85rem;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .visual-hud {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .visual-hud > * { pointer-events: auto; }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(7, 12, 20, 0.88);
+      border: 2px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: var(--t-label);
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .media-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2.5rem;
+    }
+
+    .media-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    /* Maths Step-by-Step Derivation Board */
+    .math-board {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.85rem;
+      padding: 0.75rem 1.25rem;
+      overflow-y: auto;
+    }
+    .math-step {
+      background: #08101e;
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--cyan);
+      border-radius: 0.65rem;
+      padding: 0.75rem 1.1rem;
+    }
+    .math-step-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.85rem, 1vw, 1.1rem);
+      color: var(--amber);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .math-step-eq {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.25rem, 1.9vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Full-Space Video Stage */
+    .video-stage, .photo-stage {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-height: 0;
+    }
+    .video-stage.is-shown, .photo-stage.is-shown {
+      display: flex;
+    }
+    .video-frame, .photo-frame {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background: #04070d;
+      border: 2px solid var(--border);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.35rem;
+    }
+    .video-frame video, .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 0.45rem;
+      display: block;
+    }
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at center, #162238 0%, #070c14 100%);
+      color: var(--cyan);
+      font-size: clamp(1.25rem, 1.8vw, 2.1rem);
+      font-weight: 800;
+    }
+    .photo-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(7, 12, 20, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.45rem 0.9rem;
+      font-size: clamp(1.05rem, 1.35vw, 1.55rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .photo-caption-bar span {
+      color: var(--amber);
+      font-style: italic;
+      font-weight: 600;
+    }
+    .specimen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .specimen-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 0.55rem;
+      border: 2px solid var(--border);
+      background: var(--surface-hi);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.92rem, 1.1vw, 1.25rem);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .specimen-tab-btn:hover { border-color: var(--cyan); }
+    .specimen-tab-btn.is-active {
+      background: var(--cyan);
+      color: #041019;
+      border-color: var(--cyan);
+    }
+
+    /* Fullscreen bottom banner when info card is hidden */
+    .fullscreen-banner {
+      display: none;
+      position: absolute;
+      bottom: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      background: rgba(7, 12, 20, 0.92);
+      border: 2px solid var(--cyan);
+      border-radius: 0.65rem;
+      padding: 0.55rem 1.1rem;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 8;
+    }
+    .slide-grid.hide-card .fullscreen-banner { display: flex; }
+    .fullscreen-banner-title {
+      font-size: clamp(1.45rem, 2.4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Right Explanation Card (High contrast, large TV text) */
+    .card-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.45rem 1.7rem;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: var(--t-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin: 0 0 0.35rem 0;
+    }
+
+    .slide-h1 {
+      font-size: var(--t-head);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .slide-h1.is-hero { font-size: var(--t-display); }
+
+    .slide-sub {
+      font-size: var(--t-sub);
+      font-weight: 700;
+      color: var(--green);
+      margin: 0.45rem 0 0 0;
+      line-height: 1.25;
+    }
+
+    .points {
+      list-style: none;
+      margin: 1rem 0 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: var(--t-body);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .point-bullet {
+      flex-shrink: 0;
+      width: 0.65em;
+      height: 0.65em;
+      margin-top: 0.38em;
+      border-radius: 999px;
+      background: var(--cyan);
+    }
+
+    .point-item strong {
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    .callout-box {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--green);
+      border-radius: 0.6rem;
+      padding: 0.85rem 1.1rem;
+    }
+    .callout-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: var(--t-label);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green);
+      margin: 0 0 0.25rem 0;
+    }
+    .callout-txt {
+      font-size: clamp(1.1rem, 1.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    /* Large TV Table */
+    .tv-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.85rem;
+      font-size: clamp(1rem, 1.35vw, 1.55rem);
+    }
+    .tv-table th {
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      border-bottom: 3px solid var(--cyan);
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.9rem, 1.15vw, 1.3rem);
+    }
+    .tv-table td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .tv-table td strong { color: var(--amber); }
+
+    /* Apple Pencil / Touch Annotation Layer */
+    .annotation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 25;
+      pointer-events: none;
+      touch-action: none;
+    }
+    .annotation-canvas.is-drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    .pen-toolbar {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-hi);
+      border: 2px solid var(--amber);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+    }
+    .pen-toolbar.is-open { display: flex; }
+
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+    .swatch.is-selected {
+      border-color: #ffffff;
+      transform: scale(1.12);
+    }
+
+    /* Bottom Navigation Bar */
+    .bottombar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.45rem 1.2rem;
+      background: var(--surface);
+      border-top: 2px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.05rem, 1.35vw, 1.5rem);
+      font-weight: 700;
+      min-width: 7ch;
+      text-align: center;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      width: 3%;
+      transition: width 0.2s ease;
+    }
+
+    /* Modals (Chapter Hub, Slide Grid, Kobo Teacher Notes, Add Chapter JSON) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 7, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-box {
+      width: min(1360px, 96vw);
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      border-radius: 0.9rem;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--surface-hi);
+      border-bottom: 2px solid var(--border);
+    }
+    .modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+    .grid-item {
+      text-align: left;
+      padding: 0.9rem;
+      border-radius: 0.65rem;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .grid-item:hover, .grid-item.is-cur {
+      border-color: var(--cyan);
+      background: var(--surface-hi);
+    }
+
+    /* Kobo Monochrome Reader Overlay (Pure #000 on #fff) */
+    .kobo-sheet {
+      background: #ffffff;
+      color: #000000;
+      font-family: Georgia, 'Times New Roman', serif;
+      padding: 1.75rem 2rem;
+      overflow-y: auto;
+      line-height: 1.6;
+      font-size: 1.15rem;
+    }
+    .kobo-sheet h2, .kobo-sheet h3 {
+      font-family: Arial, sans-serif;
+      color: #000000;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.25rem;
+    }
+    .kobo-card {
+      border: 2px solid #000000;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .kobo-say {
+      border-left: 4px solid #000000;
+      padding-left: 0.75rem;
+      font-style: italic;
+      margin: 0.45rem 0;
+    }
+
+    /* Quiz options on final slide */
+    .quiz-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.4rem;
+    }
+    .quiz-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.7rem 1rem;
+    }
+    .quiz-q {
+      font-size: clamp(1.1rem, 1.45vw, 1.65rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quiz-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--border);
+      background: var(--surface-hi);
+      color: var(--ink);
+      font-size: clamp(1rem, 1.25vw, 1.4rem);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-btn.ok { background: rgba(74, 222, 128, 0.2); border-color: var(--green); color: var(--green); }
+    .quiz-btn.no { background: rgba(251, 113, 133, 0.2); border-color: var(--coral); color: var(--coral); }
+
+    /* Branded StudyAxiom Home Portal View */
+    .home-portal {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1.75rem 2.25rem 2.5rem 2.25rem;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 14% 86%, rgba(74, 222, 128, 0.10) 0%, transparent 45%),
+        var(--bg);
+    }
+    .home-portal.is-active {
+      display: block;
+    }
+    .app-shell.is-home-mode .stage,
+    .app-shell.is-home-mode .bottombar,
+    .app-shell.is-home-mode .slide-only-btn {
+      display: none !important;
+    }
+    .portal-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .portal-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.75rem 2rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--cyan);
+      border-radius: 1rem;
+    }
+    .portal-brand-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.9rem, 1.05vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 0.35rem 0;
+    }
+    .portal-title {
+      font-size: clamp(2.1rem, 3.6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--ink);
+    }
+    .portal-sub {
+      font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+      color: var(--ink-muted);
+      margin: 0.5rem 0 0 0;
+      max-width: 58ch;
+    }
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .portal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.15rem;
+    }
+    .chapter-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      padding: 1.35rem 1.5rem;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0.9rem;
+      color: var(--ink);
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .chapter-card:hover {
+      border-color: var(--cyan);
+      background: var(--surface-hi);
+      transform: translateY(-2px);
+    }
+    .chapter-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .chapter-card-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .chapter-card-source {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+    .chapter-card-title {
+      font-size: clamp(1.25rem, 1.65vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin: 0.65rem 0 0.35rem 0;
+    }
+    .chapter-card-desc {
+      font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .chapter-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .slide-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(250px, 1fr) auto;
+        overflow-y: auto;
+      }
+      .stage { overflow-y: auto; }
+      .crumb-text { display: none; }
+      .home-portal { padding: 1.1rem; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #kobo-modal, #kobo-modal * { visibility: visible; }
+      #kobo-modal { position: static; background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell is-home-mode" id="app-shell">
+  <!-- Top HUD -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="brand-pill" onclick="goHome()" title="Return to StudyAxiom Home Portal">
+        <span>STUDYAXIOM</span>
+        <span id="active-ch-badge">CLASSROOM PORTAL</span>
+      </button>
+      <span class="crumb-text" id="crumb-text">www.studyaxiom.in · Class 9 &amp; 10 Maths &amp; Science</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn slide-only-btn" onclick="goHome()" title="Back to StudyAxiom Home">
+        ⌂ Home
+      </button>
+      <button type="button" class="btn slide-only-btn" id="btn-annotate" onclick="toggleAnnotateMode()" title="Annotate with Apple Pencil or Touch (Key: A)">
+        <span class="kbd">A</span> <span id="annotate-lbl">Annotate</span>
+      </button>
+      <button type="button" class="btn slide-only-btn" id="btn-hide-card" onclick="toggleInfoCard()" title="Hide or Show Explanation Card (Key: H)">
+        <span class="kbd">H</span> <span id="hide-card-lbl">Hide Card</span>
+      </button>
+      <button type="button" class="btn slide-only-btn" onclick="openKoboNotes()" title="Open Monochrome Teacher Notes / Print for Kobo (Key: K)">
+        <span class="kbd">K</span> Teacher Notes
+      </button>
+      <button type="button" class="btn slide-only-btn" onclick="openGrid()" title="Slide Overview Grid (Key: G)">
+        <span class="kbd">G</span> Slides
+      </button>
+      <button type="button" class="btn" onclick="openImportModal()" title="Add or Export Chapter Modules for GitHub">
+        + Chapter Module
+      </button>
+      <button type="button" class="btn" onclick="toggleFull()" title="Fullscreen TV Mode (Key: F)">
+        <span class="kbd">F</span> Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <!-- Branded StudyAxiom Home Portal (Default Landing Screen) -->
+  <section class="home-portal is-active" id="home-portal" aria-label="StudyAxiom Classroom Portal">
+    <div class="portal-inner">
+      <div class="portal-hero">
+        <div>
+          <p class="portal-brand-kicker">STUDYAXIOM · INTERACTIVE CLASSROOM ENGINE</p>
+          <h1 class="portal-title">Class 9 &amp; 10 Maths &amp; Science</h1>
+          <p class="portal-sub">
+            Select a chapter below to launch the 4K TV presentation, Apple Pencil annotation board, or monochrome Kobo teacher's guide.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <button type="button" class="btn is-primary" onclick="openImportModal()">+ Add / Export Chapter (.js / JSON)</button>
+          <button type="button" class="btn" onclick="exportFullBackup()">↓ Backup All Chapters</button>
+        </div>
+      </div>
+
+      <div class="portal-tabs">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;" id="home-subject-filters">
+          <button type="button" class="btn is-active" onclick="filterHomeLibrary('all', this)">All Subjects</button>
+          <button type="button" class="btn" onclick="filterHomeLibrary('c9-sci', this)">Class 9 Science</button>
+          <button type="button" class="btn" onclick="filterHomeLibrary('c9-math', this)">Class 9 Maths</button>
+          <button type="button" class="btn" onclick="filterHomeLibrary('c10-sci', this)">Class 10 Science</button>
+          <button type="button" class="btn" onclick="filterHomeLibrary('c10-math', this)">Class 10 Maths</button>
+        </div>
+        <span class="status-tag" id="portal-count-tag">4 CHAPTERS READY</span>
+      </div>
+
+      <div class="portal-cards" id="home-chapter-cards"></div>
+    </div>
+  </section>
+
+  <!-- Apple Pencil / Touch Floating Pen Toolbar -->
+  <div class="pen-toolbar" id="pen-toolbar" role="toolbar" aria-label="Annotation tools">
+    <button type="button" class="swatch is-selected" style="background:#facc15;" onclick="setPenColor('#facc15', this)" aria-label="Yellow highlighter"></button>
+    <button type="button" class="swatch" style="background:#38bdf8;" onclick="setPenColor('#38bdf8', this)" aria-label="Cyan pen"></button>
+    <button type="button" class="swatch" style="background:#4ade80;" onclick="setPenColor('#4ade80', this)" aria-label="Green pen"></button>
+    <button type="button" class="swatch" style="background:#fb7185;" onclick="setPenColor('#fb7185', this)" aria-label="Coral red pen"></button>
+    <button type="button" class="btn" onclick="clearAnnotations()">Clear Ink</button>
+    <button type="button" class="btn is-active" onclick="toggleAnnotateMode()">Done (A)</button>
+  </div>
+
+  <!-- Full-Viewport Transparent Annotation Canvas -->
+  <canvas class="annotation-canvas" id="annotation-canvas"></canvas>
+
+  <!-- Main Stage -->
+  <main class="stage" id="stage">
+    <div class="slide-grid" id="slide-grid">
+      <!-- Left: Large High-Contrast Diagram, Photo Gallery, Maths Board, or Looping Video -->
+      <section class="visual-panel" aria-label="Visual diagram, maths board, and specimen video">
+        <div class="visual-hud">
+          <span class="status-tag" id="visual-status">TEXTBOOK DIAGRAM</span>
+          <div style="display:flex;align-items:center;gap:0.45rem;">
+            <button type="button" class="btn is-primary" id="btn-watch-video" onclick="setMediaMode('video')" style="display:none;">
+              <span class="kbd">V</span> ▶ Watch Video
+            </button>
+            <button type="button" class="btn" id="btn-view-photos" onclick="setMediaMode('photos')" style="display:none;">
+              <span class="kbd">P</span> Photos
+            </button>
+            <button type="button" class="btn" id="btn-view-diagram" onclick="setMediaMode('diagram')" style="display:none;">
+              <span class="kbd">D</span> Diagram
+            </button>
+          </div>
+        </div>
+
+        <div class="media-box" id="media-box">
+          <div class="photo-stage" id="photo-stage">
+            <div class="photo-frame" id="photo-frame"></div>
+            <div class="photo-caption-bar" id="photo-caption-bar"></div>
+            <div class="specimen-tabs" id="specimen-tabs" role="tablist" aria-label="Choose specimen photo"></div>
+          </div>
+          <div class="video-stage" id="video-stage">
+            <div class="video-frame" id="video-frame"></div>
+            <div class="specimen-tabs" id="video-tabs" role="tablist" aria-label="Choose specimen video"></div>
+          </div>
+          <div id="svg-host" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        </div>
+
+        <div class="fullscreen-banner">
+          <span class="fullscreen-banner-title" id="banner-title">Title</span>
+          <span class="status-tag">PRESS H TO SHOW CARD</span>
+        </div>
+      </section>
+
+      <!-- Right: TV-Sized Simple Notes Card -->
+      <aside class="card-panel" id="card-panel" aria-label="Slide explanation">
+        <div>
+          <p class="kicker" id="kicker">CHAPTER 12</p>
+          <h1 class="slide-h1" id="slide-title">Title</h1>
+          <p class="slide-sub" id="slide-sub">Subtitle</p>
+          <ul class="points" id="points-list"></ul>
+          <div id="table-host"></div>
+        </div>
+        <div class="callout-box">
+          <p class="callout-lbl" id="callout-lbl">KEY IDEA</p>
+          <p class="callout-txt" id="callout-txt">Summary</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <footer class="bottombar">
+    <div class="nav-group">
+      <button type="button" class="btn" id="btn-prev" onclick="prevSlide()">← Prev</button>
+      <span class="counter" id="counter">01 / 32</span>
+      <button type="button" class="btn is-primary" id="btn-next" onclick="nextSlide()">Next →</button>
+    </div>
+    <div class="progress-bar" id="progress-bar" onclick="seekProgress(event)">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="crumb-text">
+      <span class="kbd">C</span> Chapters · <span class="kbd">A</span> Draw · <span class="kbd">K</span> Kobo Notes · <span class="kbd">H</span> Hide Card
+    </div>
+  </footer>
+</div>
+
+<!-- Chapter & Subject Library Modal (Key: C) -->
+<div class="modal-backdrop" id="chapters-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong style="font-size:1.35rem;">StudyAxiom Syllabus Library — Class 9 &amp; 10 (Maths &amp; Science)</strong>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="btn is-primary" onclick="openImportModal()">+ Load New Chapter JSON</button>
+        <button type="button" class="btn" onclick="closeAllModals()">Close (Esc)</button>
+      </div>
+    </div>
+    <div style="padding:0.85rem 1.25rem;background:#0b1220;border-bottom:1px solid var(--border);display:flex;gap:0.5rem;flex-wrap:wrap;" id="subject-filters">
+      <button type="button" class="btn is-active" onclick="filterLibrary('all', this)">All Chapters</button>
+      <button type="button" class="btn" onclick="filterLibrary('c9-sci', this)">Class 9 Science</button>
+      <button type="button" class="btn" onclick="filterLibrary('c9-math', this)">Class 9 Maths</button>
+      <button type="button" class="btn" onclick="filterLibrary('c10-sci', this)">Class 10 Science</button>
+      <button type="button" class="btn" onclick="filterLibrary('c10-math', this)">Class 10 Maths</button>
+    </div>
+    <div class="modal-body" id="chapters-body"></div>
+  </div>
+</div>
+
+<!-- Import New Chapter JSON Modal -->
+<div class="modal-backdrop" id="import-modal" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:820px;">
+    <div class="modal-head">
+      <strong style="font-size:1.25rem;">Mac Mini → GitHub Permanent Chapter Workflow</strong>
+      <button type="button" class="btn" onclick="closeAllModals()">Close</button>
+    </div>
+    <div style="padding:1.25rem;display:flex;flex-direction:column;gap:0.85rem;">
+      <p style="margin:0;color:var(--ink-muted);font-size:1rem;line-height:1.45;">
+        <strong>Permanent GitHub Workflow (Mac Mini):</strong> Paste a new chapter's JSON below, then click <strong>Download GitHub .js File</strong> to save it into your repo's <code style="color:var(--cyan);">chapters/</code> folder (and link it in <code style="color:var(--cyan);">index.html</code>), or test it immediately in this browser:
+      </p>
+      <textarea id="import-json-text" rows="10" placeholder='{"id":"c9-sci-13","subject":"c9-sci","badge":"C9 SCI · CH 13","title":"Why Do We Fall Ill","subtitle":"NCERT Class 9 Science","slides":[...]}' style="width:100%;background:#04070d;color:#f8fafc;border:2px solid var(--border);border-radius:0.6rem;padding:0.75rem;font-family:'JetBrains Mono',monospace;font-size:0.9rem;"></textarea>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.6rem;">
+        <button type="button" class="btn" onclick="downloadChapterAsGitHubJs()">↓ Download GitHub .js File (chapters/*.js)</button>
+        <button type="button" class="btn is-primary" onclick="importChapterFromTextarea()">Load &amp; Launch Chapter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide Grid Modal (Key: G) -->
+<div class="modal-backdrop" id="grid-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong style="font-size:1.35rem;" id="grid-modal-title">Chapter Slides</strong>
+      <button type="button" class="btn" onclick="closeAllModals()">Close (Esc)</button>
+    </div>
+    <div class="modal-body" id="grid-body"></div>
+  </div>
+</div>
+
+<!-- Auto-Generated Kobo Monochrome Teacher Notes Modal (Key: K) -->
+<div class="modal-backdrop" id="kobo-modal" role="dialog" aria-modal="true">
+  <div class="modal-box" style="background:#ffffff;border-color:#000000;">
+    <div class="modal-head no-print" style="background:#f1f5f9;color:#000000;border-bottom:2px solid #000000;">
+      <strong style="font-size:1.25rem;color:#000000;">Kobo Monochrome Teacher's Notes &amp; Ready Reckoner</strong>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="btn" style="background:#000000;color:#ffffff;border-color:#000000;" onclick="window.print()">Print / Save PDF for Kobo</button>
+        <button type="button" class="btn" style="background:#ffffff;color:#000000;border-color:#000000;" onclick="closeAllModals()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="kobo-sheet" id="kobo-sheet"></div>
+  </div>
+</div>
+
+<script>
+  const WIKI_IMG = (exactFile, w = 900) =>
+    `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(exactFile)}?width=${w}`;
+  const WIKI_VID = (exactFile) =>
+    `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(exactFile)}`;
+  const WIKI_PAGE = (exactFile) =>
+    `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(exactFile)}`;
+
+  // =========================================================================
+  // SYLLABUS CHAPTER LIBRARY (CLASS 9 & 10 MATHS & SCIENCE)
+  // =========================================================================
+  const CHAPTER_LIBRARY = [
+    {
+      id: 'c9-sci-12',
+      subject: 'c9-sci',
+      badge: 'C9 SCI · CH 12',
+      title: 'Patterns in Life: Diversity and Classification (iesc112)',
+      subtitle: 'Complete 32-Slide Deck · 5 Kingdoms · 14 Animalia Groups · Real Photos & Videos',
+      slides: [
+        {
+          kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 12 (iesc112)',
+          title: 'Patterns in Life: Diversity and Classification',
+          hero: true,
+          sub: 'How scientists group millions of living things on Earth',
+          points: [
+            'Life lives everywhere — from snowy Himalayas to deep Andaman coral reefs.',
+            '<strong>Biodiversity</strong> means the huge variety of living organisms on Earth.',
+            '<strong>Classification</strong> groups living things by shared features so we can study and protect them.'
+          ],
+          calloutLbl: 'TEACHING CONTROLS (55" TV & iPAD)',
+          callout: 'Tap C for Chapters · Tap A to draw with Apple Pencil · Tap K for Kobo Teacher Notes.',
+          say: 'Look around the world — from snowy Himalayan peaks to coral reefs in the Andaman Sea, millions of living things share our planet. Classification groups them so we can study and protect them.',
+          svg: 'hero'
+        },
+        {
+          kicker: '12.1 WHAT IS BIODIVERSITY?',
+          title: 'Every Living Thing Has an Important Job',
+          sub: 'Different organisms keep Earth balanced and healthy',
+          points: [
+            '<strong>Ocean algae</strong> release most of the oxygen we breathe.',
+            '<strong>Fungi and bacteria</strong> rot dead leaves into rich soil manure.',
+            '<strong>Bees, birds, and bats</strong> pollinate flowers so plants make seeds.',
+            '<strong>Green plants</strong> use sunlight to make food for almost all life.'
+          ],
+          calloutLbl: 'EXAM DEFINITION — BIODIVERSITY',
+          callout: 'Biodiversity = the immense variety of living organisms found across all habitats on Earth.',
+          say: 'Microscopic ocean algae release most of the oxygen we breathe, while fungi and bacteria recycle dead leaves into rich soil.',
+          photos: [
+            { src: WIKI_IMG('Spirogyra.JPG'), label: 'Algae (Oxygen Producer)', sci: 'Spirogyra' },
+            { src: WIKI_IMG('Apis_mellifera_Western_honey_bee.jpg'), label: 'Honeybee Pollinator', sci: 'Apis mellifera' },
+            { src: WIKI_IMG('Amanita_muscaria_3_vliegenzwammen_op_rij.jpg'), label: 'Forest Decomposers', sci: 'Fungi' }
+          ]
+        },
+        {
+          kicker: '12.1 BIODIVERSITY IN FARMING',
+          title: 'Crop Diversity Protects Our Food',
+          sub: 'Why farmers grow many varieties of crops',
+          points: [
+            'Some crop varieties survive <strong>long droughts</strong>; others resist <strong>pests</strong> or poor soil.',
+            'Growing many varieties lowers the risk of total <strong>crop failure</strong>.',
+            'Nature also gives humans food, shelter, timber, and medicines.'
+          ],
+          calloutLbl: 'KEY TAKEAWAY',
+          callout: 'More crop diversity = stronger food security when weather or pests strike.',
+          say: 'Farmers save diverse seeds so that if drought or a pest attacks one crop variety, other varieties still survive and feed people.',
+          photos: [
+            { src: WIKI_IMG('Rice_diversity.jpg'), label: 'Diverse Rice Varieties', sci: 'Oryza sativa' },
+            { src: WIKI_IMG('Wheat_close-up.JPG'), label: 'Traditional Wheat', sci: 'Triticum' },
+            { src: WIKI_IMG('Delonix_regia_flowers.jpg'), label: 'Flowering Crops & Trees', sci: 'Angiosperms' }
+          ]
+        },
+        {
+          kicker: '12.1 INDIA AS A BIODIVERSITY HOTSPOT',
+          title: 'Endemic Species & Biodiversity Hotspots',
+          sub: 'Unique Indian plants and animals found nowhere else on Earth',
+          points: [
+            '<strong>Endemic species:</strong> found naturally in only one specific region.',
+            'Indian examples: <strong>Nilgiri tahr</strong>, <strong>Lion-tailed macaque</strong>, <strong>Pitcher plant</strong> (<em>Nepenthes khasiana</em>), and <strong>Neelakurinji</strong>.',
+            '<strong>Biodiversity hotspots:</strong> regions with many endemic species facing habitat loss (Western Ghats, Himalayas, Indo-Burma, Sundaland).'
+          ],
+          calloutLbl: 'EXAM KEYWORD — ENDEMIC SPECIES',
+          callout: 'Endemic = restricted to one area and not found naturally anywhere else in the world.',
+          say: 'India has four global biodiversity hotspots — Western Ghats, Himalayas, Indo-Burma, and Sundaland — rich in endemic species found nowhere else.',
+          photos: [
+            { src: WIKI_IMG('The_Nilgiri_Tahr.jpg'), label: '1. Nilgiri Tahr', sci: 'Western Ghats' },
+            { src: WIKI_IMG('Lion_tailed_macaque.jpg'), label: '2. Lion-tailed Macaque', sci: 'Western Ghats' },
+            { src: WIKI_IMG('Nepenthes_Khasiana.jpg'), label: '3. Indian Pitcher Plant', sci: 'Nepenthes khasiana · Meghalaya' },
+            { src: WIKI_IMG('Neelakurinji_(Strobilanthes_kunthiana)_(259372738).jpg'), label: '4. Neelakurinji (12-yr bloom)', sci: 'Strobilanthes kunthiana' }
+          ]
+        },
+        {
+          kicker: '12.2 HOW BIODIVERSITY EVOLVED & INDIAN HERITAGE',
+          title: 'Slow Changes Over Time & Ancient Wisdom',
+          sub: 'How new species formed & how India protected nature',
+          points: [
+            'Small helpful differences help individuals survive and pass traits to offspring.',
+            'Over millions of years, these accumulated changes create <strong>new species</strong>.',
+            '<strong>Sangam Tinai:</strong> ancient Indian grouping of 5 living landscapes (hills, forest, farms, coast, dry land).',
+            '<strong>Sacred groves:</strong> forest patches protected by community traditions.'
+          ],
+          calloutLbl: 'HERITAGE LINK',
+          callout: 'Ancient Indian traditions conserved habitats long before modern ecology textbooks.',
+          say: 'Small useful variations accumulate over millions of years to create new species. Ancient Sangam Tinai and Sacred Groves protected local habitats.',
+          photos: [
+            { src: WIKI_IMG('Mawphlang_Sacred_Groves1.jpg'), label: '1. Mawphlang Sacred Grove', sci: 'Meghalaya' },
+            { src: WIKI_IMG('Munnar_hillstation_kerala.jpg'), label: '2. Kurinji (Mountain Zone)', sci: 'Sangam Tinai' },
+            { src: WIKI_IMG('Kerala_PaddyFields.jpg'), label: '3. Marutham (Farmland)', sci: 'Sangam Tinai' }
+          ]
+        },
+        {
+          kicker: '12.3 HOW TO CLASSIFY ORGANISMS (ACTIVITY 12.1)',
+          title: 'Seven Clues Scientists Use to Group Life',
+          sub: 'Moving from outer appearance to deep cell and DNA clues',
+          points: [
+            '<strong>1. External features:</strong> body shape, size, and parts.',
+            '<strong>2. Nutrition:</strong> makes own food (autotroph) or eats others (heterotroph).',
+            '<strong>3. Internal structure & 4. Cell type:</strong> skeleton, organs, prokaryote/eukaryote, cell wall.',
+            '<strong>5. Ecological role, 6. Reproduction & 7. DNA:</strong> producer/decomposer, asexual/sexual, inherited genes.'
+          ],
+          calloutLbl: 'COMMON ANCESTRY',
+          callout: 'Organisms that share similar features usually evolved from a common ancestor.',
+          svg: 'criteria'
+        },
+        {
+          kicker: '12.4 THE NEED FOR CLASSIFICATION',
+          title: 'Like Sorting Books in a Giant Library',
+          sub: 'Case Study: Four Hornbill species in Pakke Tiger Reserve',
+          points: [
+            '<strong>Biological classification</strong> is the scientific system of grouping living organisms.',
+            'Pakke Tiger Reserve (Arunachal Pradesh) has ~300 bird species, including <strong>4 hornbills</strong> (Rufous-necked, Oriental Pied, Great, Wreathed).',
+            'Beak colour, casque shape, and nest-tree size help scientists tell them apart and protect them.'
+          ],
+          calloutLbl: 'WHY CLASSIFY?',
+          callout: 'Makes study organised, shows relationships, names new species, and helps save endangered life.',
+          photos: [
+            { src: WIKI_IMG('Ma_-_Aceros_nipalensis_-_1.jpg'), label: 'Rufous-necked Hornbill', sci: 'Aceros nipalensis' },
+            { src: WIKI_IMG('Anthracoceros_albirostris_-Assam_-India-6.jpg'), label: 'Oriental Pied Hornbill', sci: 'Anthracoceros' },
+            { src: WIKI_IMG('Buceros_bicornis.jpg'), label: 'Great Hornbill', sci: 'Buceros bicornis' },
+            { src: WIKI_IMG('Rhyticeros_undulatus_-Diergaarde_Blijdorp_-male-8a.jpg'), label: 'Wreathed Hornbill', sci: 'Rhyticeros undulatus' }
+          ]
+        },
+        {
+          kicker: '12.5 CLASSIFICATION SYSTEMS OVER TIME (FIG. 12.4)',
+          title: 'From Two Kingdoms to Five Kingdoms',
+          sub: 'Better microscopes revealed hidden differences inside cells',
+          points: [
+            '<strong>Aristotle (4th c. BCE):</strong> grouped by habitat (land, water, air) — too simple.',
+            '<strong>Linnaeus (1758):</strong> 2 Kingdoms — <em>Plantae</em> and <em>Animalia</em>.',
+            '<strong>Haeckel (1866) & Copeland (1938):</strong> added <em>Protista</em> (unicellular), then <em>Monera</em> (no nucleus).',
+            '<strong>Whittaker (1969):</strong> 5 Kingdoms — separated <em>Fungi</em> (absorb food, chitin wall).'
+          ],
+          calloutLbl: 'HOW SCIENCE WORKS',
+          callout: 'Classification changes as new tools (microscopes, staining, DNA) reveal new facts.',
+          svg: 'timeline'
+        },
+        {
+          kicker: '12.6 FIVE KINGDOM CONCEPT MAP (FIG. 12.5)',
+          title: 'How Whittaker’s Five Kingdoms Split',
+          sub: 'Cell type → Number of cells → Cell wall & Food mode',
+          points: [
+            '<strong>No nuclear membrane (Prokaryote)</strong> → <strong>1. Monera</strong>.',
+            '<strong>True nucleus + 1 cell (Unicellular Eukaryote)</strong> → <strong>2. Protista</strong>.',
+            '<strong>Multicellular Eukaryotes:</strong> Chitin wall → <strong>3. Fungi</strong>; Cellulose wall → <strong>4. Plantae</strong>; No cell wall → <strong>5. Animalia</strong>.'
+          ],
+          calloutLbl: 'FIVE KINGDOMS',
+          callout: '1. Monera · 2. Protista · 3. Fungi · 4. Plantae · 5. Animalia',
+          svg: 'conceptMap'
+        },
+        {
+          kicker: '12.6.1 KINGDOM 1 — MONERA',
+          title: 'Kingdom Monera: Unicellular Prokaryotes',
+          sub: 'Single-celled organisms without a membrane-bound nucleus',
+          points: [
+            '<strong>Prokaryote:</strong> primitive cell where DNA is not enclosed in a nuclear membrane.',
+            'Live everywhere — soil, water, hot springs, and inside animal guts (making <strong>biogas</strong>).',
+            '<strong>Useful:</strong> <em>Lactobacillus</em> (curd), <em>Rhizobium</em> (nitrogen), <strong>Cyanobacteria</strong> (early Earth oxygen).',
+            '<strong>Harmful:</strong> disease-causing bacteria (pathogens).'
+          ],
+          calloutLbl: 'EXAMPLES & INDIAN SCIENTIST',
+          callout: 'Bacteria, Archaea, Cyanobacteria · Ram Bux Singh = Father of Modern Biogas in India.',
+          photos: [
+            { src: WIKI_IMG('EscherichiaColi_NIAID.jpg'), label: '1. Rod Bacteria (Microscope)', sci: 'Escherichia coli' },
+            { src: WIKI_IMG('Halobacteria_with_scale.jpg'), label: '2. Archaea (Salt-loving)', sci: 'Halobacterium' },
+            { src: WIKI_IMG('Stromatolites_in_Sharkbay.jpg'), label: '3. Cyanobacteria Stromatolites', sci: 'Shark Bay Reefs' }
+          ]
+        },
+        {
+          kicker: '12.6.2 KINGDOM 2 — PROTISTA',
+          title: 'Kingdom Protista: Unicellular Eukaryotes',
+          sub: 'Single-celled organisms with a true membrane-bound nucleus',
+          points: [
+            '<strong>Eukaryote:</strong> true nucleus surrounded by a nuclear membrane.',
+            'Live in water or damp places; may or may not have a cellulose cell wall.',
+            'Some make own food (autotrophic); others eat food (heterotrophic).',
+            'Examples: <strong>Amoeba, Paramecium, Chlamydomonas, Euglena</strong>.'
+          ],
+          calloutLbl: 'KEY DIFFERENCE FROM MONERA',
+          callout: 'Both Monera and Protista are unicellular, but Protista has a TRUE nucleus.',
+          photos: [
+            { src: WIKI_IMG('Amoeba_proteus_with_many_pseudopodia.jpg'), label: '1. Amoeba (False Feet)', sci: 'Amoeba proteus' },
+            { src: WIKI_IMG('Paramecium.jpg'), label: '2. Paramecium (Cilia)', sci: 'Paramecium aurelia' },
+            { src: WIKI_IMG('Euglena_diagram.jpg'), label: '3. Euglena (Flagellum)', sci: 'Euglena' }
+          ]
+        },
+        {
+          kicker: '12.6.3 KINGDOM 3 — FUNGI',
+          title: 'Kingdom Fungi: Nature’s Decomposers',
+          sub: 'Heterotrophic eukaryotes with cell walls made of chitin',
+          points: [
+            'Have a cell wall made of <strong>chitin</strong> (not cellulose) and <strong>no chlorophyll</strong>.',
+            '<strong>Saprophytes (Decomposers):</strong> absorb nutrients from dead leaves and logs using thread-like <strong>mycelium</strong>.',
+            'Mostly multicellular (<strong>Mushroom, Aspergillus, Penicillium</strong>); <strong>Yeast</strong> is unicellular.',
+            '<strong>Lichens</strong> = symbiotic partnership of an alga (food) + fungus (shelter); bioindicators of clean air!'
+          ],
+          calloutLbl: 'EXAM TRAP',
+          callout: 'Yeast is unicellular, yet placed in Fungi because its cell wall is made of chitin.',
+          photos: [
+            { src: WIKI_IMG('Amanita_muscaria._(31633883344).jpg'), label: '1. Mushroom (Multicellular)', sci: 'Amanita muscaria' },
+            { src: WIKI_IMG('Saccharomyces_cerevisiae_SEM.jpg'), label: '2. Yeast Budding (SEM)', sci: 'Saccharomyces cerevisiae' },
+            { src: WIKI_IMG('Saccharomyces_cerevisiae_100x_phase-contrast_microscopy.jpg'), label: '3. Yeast (100x Microscope)', sci: 'Unicellular Fungus' }
+          ]
+        },
+        {
+          kicker: '12.6.4 KINGDOM 4 — PLANTAE',
+          title: 'Kingdom Plantae: Five Plant Classes',
+          sub: 'Multicellular autotrophic eukaryotes with cellulose cell walls',
+          points: [
+            'Make food via <strong>photosynthesis</strong>; base of land and water food chains.',
+            'Show a clear step-by-step adaptation from water life to dry land.'
+          ],
+          table: {
+            headers: ['Plant Class', 'Key Feature', 'Example'],
+            rows: [
+              ['1. Thallophyta', 'Simple thallus body in water; no true roots/stems', 'Spirogyra (Algae)'],
+              ['2. Bryophyta', 'Damp land ("plant amphibians"); rhizoids; no xylem/phloem', 'Moss, Marchantia'],
+              ['3. Pteridophyta', 'True roots/stems/leaves + xylem & phloem; spores (no seeds)', 'Fern'],
+              ['4. Gymnosperm', 'Naked seeds on cones; needle leaves; no water needed for fertilisation', 'Pine, Cycas'],
+              ['5. Angiosperm', 'Flowers + seeds enclosed inside fruits; most diverse group', 'Gulmohar, Mango']
+            ]
+          },
+          calloutLbl: 'EVOLUTIONARY ORDER',
+          callout: 'Algae → Mosses → Ferns → Gymnosperms → Angiosperms.',
+          photos: [
+            { src: WIKI_IMG('Spirogyra.JPG'), label: '1. Thallophyta (Algae)', sci: 'Spirogyra' },
+            { src: WIKI_IMG('Polytrichum_commune_.jpg'), label: '2. Bryophyta (Moss)', sci: 'Polytrichum commune' },
+            { src: WIKI_IMG('Athyrium_filix-femina.jpg'), label: '3. Pteridophyta (Fern)', sci: 'Athyrium' },
+            { src: WIKI_IMG('Pinus_pinea_cone_-_02.jpeg'), label: '4. Gymnosperm (Pine Cone)', sci: 'Pinus pinea' },
+            { src: WIKI_IMG('Delonix_regia_flowers.jpg'), label: '5. Angiosperm (Gulmohar)', sci: 'Delonix regia' }
+          ]
+        },
+        {
+          kicker: '12.6.5 KINGDOM 5 — ANIMALIA OVERVIEW',
+          title: 'Kingdom Animalia: Non-Chordata vs Chordata',
+          sub: 'Multicellular heterotrophic eukaryotes without cell walls',
+          points: [
+            'Eat other organisms (heterotrophic), move actively, and respond fast to stimuli.',
+            'Main dividing feature: presence or absence of a <strong>notochord</strong> (a flexible back support rod).'
+          ],
+          table: {
+            headers: ['Division', 'Notochord Status', 'Groups Covered Next'],
+            rows: [
+              ['Non-Chordata (Invertebrates)', '<strong>Absent</strong> (No notochord)', '8 Phyla (Groups 01–08)'],
+              ['Protochordata', '<strong>Present</strong> at least once in life', 'Amphioxus (Group 09)'],
+              ['Vertebrata', 'Replaced by <strong>Vertebral Column</strong> (backbone)', '5 Classes (Groups 10–14)']
+            ]
+          },
+          calloutLbl: 'NEXT 14 SLIDES',
+          callout: 'Real wildlife & microscopy photos + direct looping videos for all 14 Animalia groups in textbook order.',
+          svg: 'animalSplit'
+        },
+        {
+          kicker: 'ANIMALIA 01 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '1. Porifera (Pore-Bearers)',
+          sub: 'Multicellularity without tissues or organs',
+          points: [
+            'Body full of <strong>tiny pores</strong>; water flows continuously bringing food and oxygen directly to cells.',
+            '<strong>Cellular level</strong> of organisation; no tissues, organs, or skeleton.',
+            'Remain <strong>fixed in one place</strong> in marine water (e.g., Sponges).'
+          ],
+          calloutLbl: 'TEXTBOOK FACT (iesc112)',
+          callout: '1 kg of sea sponge can filter up to 24,000 litres of sea water every single day!',
+          photos: [
+            { src: WIKI_IMG('Aplysina_fistularis_(Yellow_tube_sponge).jpg'), label: '1. Yellow Tube Sponge', sci: 'Aplysina fistularis' },
+            { src: WIKI_IMG('Spongia_(Spongia)_officinalis.jpg'), label: '2. Marine Bath Sponge', sci: 'Spongia officinalis' },
+            { src: WIKI_IMG('Spongia_officinalis_001.JPG'), label: '3. Porous Sponge Skeleton', sci: 'Porifera' }
+          ],
+          videos: [
+            { label: '1. Breadcrumb Sea Sponge', type: 'wiki', file: 'Gewone_broodspons_met_oesters_en_zeeanjelieren-4931685.webm', src: WIKI_VID('Gewone_broodspons_met_oesters_en_zeeanjelieren-4931685.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 02 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '2. Cnidaria (Jellyfish, Hydra & Corals)',
+          sub: 'True tissues and stinging tentacles',
+          points: [
+            '<strong>Tissue level</strong> of organisation; live in fresh and marine water.',
+            'Use <strong>tentacles</strong> with stinging cells to catch prey actively.',
+            'Have only a <strong>single opening</strong> for both food intake and waste removal.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Hydra, Jellyfish, Sea anemone, Corals.',
+          photos: [
+            { src: WIKI_IMG('Aurelia_aurita_(Cnidaria)_Luc_Viatour.jpg'), label: '1. Moon Jellyfish', sci: 'Aurelia aurita' },
+            { src: WIKI_IMG('Green_Hydra.jpg'), label: '2. Freshwater Hydra', sci: 'Hydra viridissima' },
+            { src: WIKI_IMG('Actinia_equina.jpg'), label: '3. Beadlet Sea Anemone', sci: 'Actinia equina' }
+          ],
+          videos: [
+            { label: '1. Sea Nettle Jellyfish', type: 'wiki', file: 'Chrysaora_achlyos_swimming_downwards_in_tank.gk.webm', src: WIKI_VID('Chrysaora_achlyos_swimming_downwards_in_tank.gk.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 03 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '3. Platyhelminthes (Flatworms)',
+          sub: 'Bilateral symmetry and directional movement',
+          points: [
+            '<strong>Flattened body</strong>; <strong>organ level</strong> of organisation.',
+            '<strong>Bilateral symmetry</strong> (left and right halves match) with distinct head and tail.',
+            'Single opening for food & waste; parasitic forms have <strong>hooks and suckers</strong>.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Planaria (free-living), Liver fluke, Tapeworm (parasites inside host).',
+          photos: [
+            { src: WIKI_IMG('Pseudobiceros_hancockanus.jpg'), label: '1. Marine Flatworm', sci: 'Pseudobiceros' },
+            { src: WIKI_IMG('Pseudobiceros_sp._(Bumpy_flatworm).jpg'), label: '2. Free-living Flatworm', sci: 'Turbellaria' },
+            { src: WIKI_IMG('Fasciola_hepatica.JPG'), label: '3. Liver Fluke (Parasite)', sci: 'Fasciola hepatica' }
+          ],
+          videos: [
+            { label: '1. Planaria Gliding', type: 'wiki', file: 'Dugesia1001.webm', src: WIKI_VID('Dugesia1001.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 04 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '4. Nematoda (Roundworms)',
+          sub: 'Cylindrical body with two separate openings',
+          points: [
+            '<strong>Elongated, cylindrical (round) body</strong>; unsegmented.',
+            '<strong>Organ-system level</strong> (digestive system) with <strong>two openings</strong> (mouth and anus).',
+            'Live in soil, water, or inside plants and animal bodies.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Ascaris (roundworm), Caenorhabditis elegans, Wuchereria.',
+          photos: [
+            { src: WIKI_IMG('Adult_Caenorhabditis_elegans.jpg'), label: '1. Roundworm (Cylindrical)', sci: 'Caenorhabditis elegans' },
+            { src: WIKI_IMG('Caenorhabditis_elegans_under_a_light_microscope_02.jpg'), label: '2. Soil Roundworms (Microscope)', sci: 'Nematoda' }
+          ],
+          videos: [
+            { label: '1. Roundworm (Microscope)', type: 'wiki', file: 'Caenorhabditis_elegans_02.webm', src: WIKI_VID('Caenorhabditis_elegans_02.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 05 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '5. Annelida (Segmented Worms)',
+          sub: 'True ring-like segmentation and body cavity',
+          points: [
+            'Cylindrical body divided into many <strong>ring-like segments</strong>.',
+            'Possess a true <strong>body cavity</strong> and <strong>organ-system level</strong> of organisation.',
+            'Segmentation + muscles allow flexible, controlled crawling in moist soil or water.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Earthworm (Pheretima), Leech (Hirudinaria), Nereis.',
+          photos: [
+            { src: WIKI_IMG('Lumbricus_terrestris_(26559560801).jpg'), label: '1. Earthworm (Ringed)', sci: 'Lumbricus / Pheretima' },
+            { src: WIKI_IMG('Lumbricus_terrestris.JPG'), label: '2. Earthworm in Moist Soil', sci: 'Annelida' },
+            { src: WIKI_IMG('Hirudo_medicinalis_(10.3897-zse.90.8715)_Figure_2.jpg'), label: '3. Medicinal Leech', sci: 'Hirudo medicinalis' }
+          ],
+          videos: [
+            { label: '1. Earthworm Moving', type: 'wiki', file: 'Earthworm_moving.webm', src: WIKI_VID('Earthworm_moving.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 06 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '6. Arthropoda (Jointed Appendages)',
+          sub: 'Hard external skeleton and jointed legs',
+          points: [
+            '<strong>Jointed limbs/appendages</strong> and segmented bodies specialised for different jobs.',
+            'Hard outer covering (<strong>exoskeleton</strong>) protects body, stops water loss, and supports muscles.',
+            'Largest animal phylum — thrives on land, in water, and in the air.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Insects (Ant, Butterfly, Beetle), Crabs, Prawns, Spiders.',
+          photos: [
+            { src: WIKI_IMG('Papilio_demoleus_of_Kadavoor.jpg'), label: '1. Lime Swallowtail Butterfly', sci: 'Papilio demoleus' },
+            { src: WIKI_IMG('Ghost_Crab_in_the_Philippines.jpg'), label: '2. Ghost Crab (Crustacean)', sci: 'Ocypode' },
+            { src: WIKI_IMG('Argiope_pulchella_of_Nayikayam_Thattu.jpg'), label: '3. Indian Signature Spider', sci: 'Argiope pulchella' }
+          ],
+          videos: [
+            { label: '1. Monarch Butterfly', type: 'wiki', file: 'Monarch_butterfly_1.webm', src: WIKI_VID('Monarch_butterfly_1.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 07 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '7. Mollusca (Soft-Bodied Animals)',
+          sub: 'Soft body with head, muscular foot, and hump',
+          points: [
+            '<strong>Soft, unsegmented body</strong> with organ-system level of organisation.',
+            'Body divided into a distinct <strong>head</strong>, a <strong>muscular foot</strong> (for movement), and a <strong>hump</strong>.',
+            'Many have a hard protective outer <strong>shell</strong> (snails); octopuses & squids have internal/no shell.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Snail, Clam, Squid, Octopus.',
+          photos: [
+            { src: WIKI_IMG('Helix_pomatia_june01.JPG'), label: '1. Garden Snail (Shell & Foot)', sci: 'Helix pomatia' },
+            { src: WIKI_IMG('Octopus.jpg'), label: '2. Octopus (Soft Body)', sci: 'Octopus' },
+            { src: WIKI_IMG('Common_octopus_Octopus_vulgaris_(4681010396).jpg'), label: '3. Common Octopus', sci: 'Octopus vulgaris' }
+          ],
+          videos: [
+            { label: '1. Common Octopus', type: 'wiki', file: 'Octopus_Vulgaris_-_Poulpe_commun.webm', src: WIKI_VID('Octopus_Vulgaris_-_Poulpe_commun.webm') },
+            { label: '2. Deep-Sea Octopuses', type: 'wiki', file: 'Wk215-deep-sea-octopuses.webm', src: WIKI_VID('Wk215-deep-sea-octopuses.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 08 OF 14 · NON-CHORDATA (INVERTEBRATE)',
+          title: '8. Echinodermata (Spiny-Skinned)',
+          sub: 'Internal calcium carbonate skeleton in marine water',
+          points: [
+            '<strong>Spiny skin</strong> supported by a hard <strong>internal skeleton (endoskeleton)</strong> of calcium carbonate.',
+            'Live <strong>only in marine (sea) water</strong>; lack a notochord.',
+            'Organ-system level; move slowly using water-filled tube feet.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Starfish, Sea urchin, Brittle star, Sea cucumber, Feather star.',
+          photos: [
+            { src: WIKI_IMG('Asterias_rubens.jpg'), label: '1. Common Starfish', sci: 'Asterias rubens' },
+            { src: WIKI_IMG('Purple_Sea_Urchin_-_Strongylocentrotus_purpuratus_(16455860102).jpg'), label: '2. Purple Sea Urchin', sci: 'Strongylocentrotus' },
+            { src: WIKI_IMG('Ophiothrix-fragilis_4338.jpg'), label: '3. Common Brittle Star', sci: 'Ophiothrix fragilis' }
+          ],
+          videos: [
+            { label: '1. Starfish (Tube Feet)', type: 'wiki', file: 'Seastar.webm', src: WIKI_VID('Seastar.webm') },
+            { label: '2. Brittle Star Crawling', type: 'wiki', file: 'Circle-Marked_Brittle_Star_(Ophioderma_cinerea)_-_November_2026.webm', src: WIKI_VID('Circle-Marked_Brittle_Star_(Ophioderma_cinerea)_-_November_2026.webm') },
+            { label: '3. Feather Star (Crinoid)', type: 'wiki', file: 'Feather_star,_Cenolia_trichoptera.webm', src: WIKI_VID('Feather_star,_Cenolia_trichoptera.webm') },
+            { label: '4. Sea Cucumber', type: 'wiki', file: 'Three_Rowed_Sea_Cucumber_(Isostichopus_badionotus)_-_August_2026.webm', src: WIKI_VID('Three_Rowed_Sea_Cucumber_(Isostichopus_badionotus)_-_August_2026.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 09 OF 14 · CHORDATA (BRIDGE GROUP)',
+          title: '9. Protochordata (First Notochord)',
+          sub: 'Primitive marine chordates showing the transition to vertebrates',
+          points: [
+            'Possess a flexible rod-like <strong>notochord</strong> at least once during their life.',
+            'Notochord gives internal support without stopping smooth swimming movement.',
+            'Bridge between invertebrates and animals with backbones.'
+          ],
+          calloutLbl: 'EXAMPLE',
+          callout: 'Amphioxus (Lancelet / Branchiostoma) — notochord persists from head to tail.',
+          photos: [
+            { src: WIKI_IMG('Branchiostoma_lanceolatum.jpg'), label: '1. Lancelet (Whole Specimen)', sci: 'Branchiostoma lanceolatum' },
+            { src: WIKI_IMG('Branchiostoma_(YPM_IZ_102209).jpeg'), label: '2. Young Lancelet (Notochord Visible)', sci: 'Cephalochordata · 40x' }
+          ],
+          videos: [
+            { label: '1. Lancelet / Amphioxus (HD)', type: 'wiki', file: 'MVI_5663.webm', src: WIKI_VID('MVI_5663.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 10 OF 14 · CHORDATA — VERTEBRATA',
+          title: '10. Vertebrata: Fish (Pisces)',
+          sub: 'Streamlined aquatic vertebrates with fins and gills',
+          points: [
+            'Have a <strong>vertebral column (backbone)</strong> protecting the spinal cord.',
+            '<strong>Gills</strong> absorb oxygen dissolved in water; <strong>fins</strong> power swimming and balance.',
+            'Skin covered with scales; cold-blooded; lay eggs in water.'
+          ],
+          calloutLbl: 'ADAPTATION FOR WATER',
+          callout: 'Fins and gills allow fish to swim and breathe smoothly underwater.',
+          photos: [
+            { src: WIKI_IMG('Rohu_(_Labeo_rohita_).jpg'), label: '1. Rohu (Indian Bony Fish)', sci: 'Labeo rohita' },
+            { src: WIKI_IMG('Oceanic_Whitetip_Shark_(Carcharhinus_longimanus)_at_Elphinstone_Reef,_Egypt.jpg'), label: '2. Shark (Cartilaginous)', sci: 'Carcharhinus' },
+            { src: WIKI_IMG('Requin_bordé_adulte_(Carcharhinus_limbatus)_(Ifremer_00617-72912).jpg'), label: '3. Streamlined Fins & Gills', sci: 'Pisces' }
+          ],
+          videos: [
+            { label: '1. Reef Fish Underwater', type: 'wiki', file: 'Tropical_Fish_Banner_Fish_on_Coral_Reef.webm', src: WIKI_VID('Tropical_Fish_Banner_Fish_on_Coral_Reef.webm') },
+            { label: '2. Blacktip Reef Shark', type: 'wiki', file: 'Blacktip_reef_sharks_(Carcharhinus_melanopterus).webm', src: WIKI_VID('Blacktip_reef_sharks_(Carcharhinus_melanopterus).webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 11 OF 14 · CHORDATA — VERTEBRATA',
+          title: '11. Vertebrata: Amphibians',
+          sub: 'Vertebrates living in both water and moist land',
+          points: [
+            'Breathe through <strong>gills</strong> as young tadpoles, and through <strong>lungs and moist skin</strong> as adults.',
+            'Need water for reproduction (lay soft eggs in water).',
+            '<strong>Purple Frog</strong> (<em>Nasikabatrachus sahyadrensis</em>) in Kerala’s Western Ghats lives underground all year and surfaces only in monsoon!'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Frog, Toad, Salamander, Purple Frog.',
+          photos: [
+            { src: WIKI_IMG('Nasikabatrachus_sahyadrensis.jpg'), label: '1. Indian Purple Frog', sci: 'Nasikabatrachus' },
+            { src: WIKI_IMG('Polypedates_maculatus,_Indian_tree_frog.jpg'), label: '2. Indian Tree Frog', sci: 'Polypedates maculatus' },
+            { src: WIKI_IMG('Frog_in_water_covered_with_duckweed_in_the_Netherlands.jpg'), label: '3. Pond Frog (Moist Skin)', sci: 'Amphibia' }
+          ],
+          videos: [
+            { label: '1. Agile Frog Close-Up', type: 'wiki', file: 'Agile_frog_(Rana_dalmatina)_in_Romania.webm', src: WIKI_VID('Agile_frog_(Rana_dalmatina)_in_Romania.webm') },
+            { label: '2. Bush Frog', type: 'wiki', file: 'Frog_01.webm', src: WIKI_VID('Frog_01.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 12 OF 14 · CHORDATA — VERTEBRATA',
+          title: '12. Vertebrata: Reptiles',
+          sub: 'Dry scaly skin and shelled eggs built for land',
+          points: [
+            '<strong>Dry, scaly skin</strong> prevents water loss in dry land habitats.',
+            'Breathe air using <strong>lungs</strong>; cold-blooded.',
+            'Lay tough <strong>shelled eggs</strong> on land — no water needed for breeding.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Snake, Lizard, Turtle, Crocodile.',
+          photos: [
+            { src: WIKI_IMG('Naja_naja_-_Wilhelma_01.jpg'), label: '1. Indian Cobra (Scales)', sci: 'Naja naja' },
+            { src: WIKI_IMG('Male_Calotes_versicolor.jpg'), label: '2. Oriental Garden Lizard', sci: 'Calotes versicolor' },
+            { src: WIKI_IMG('Chelonia_mydas_(green_sea_turtle)_(San_Salvador_Island,_Bahamas)_7_(15998072117).jpg'), label: '3. Green Sea Turtle', sci: 'Chelonia mydas' }
+          ],
+          videos: [
+            { label: '1. Green Sea Turtle Swimming', type: 'wiki', file: 'Aerial_view_of_a_green_sea_turtle_(Chelonia_mydas)_swimming_in_the_reef_at_Lady_Musgrave_Island,_Queensland,_Australia.webm', src: WIKI_VID('Aerial_view_of_a_green_sea_turtle_(Chelonia_mydas)_swimming_in_the_reef_at_Lady_Musgrave_Island,_Queensland,_Australia.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 13 OF 14 · CHORDATA — VERTEBRATA',
+          title: '13. Vertebrata: Birds (Aves)',
+          sub: 'Feathers and hollow bones built for flight',
+          points: [
+            'Body covered with <strong>feathers</strong>; front limbs modified into wings.',
+            '<strong>Hollow, lightweight bones</strong> make flight possible.',
+            'Warm-blooded; breathe with lungs; lay hard-shelled eggs.'
+          ],
+          calloutLbl: 'EXAMPLES',
+          callout: 'Hornbill, Eagle, Swallow, Parakeet, Peacock.',
+          photos: [
+            { src: WIKI_IMG('Buceros_bicornis.jpg'), label: '1. Great Hornbill', sci: 'Buceros bicornis' },
+            { src: WIKI_IMG('Pavo_cristatus_Phasianidae.jpg'), label: '2. Indian Peafowl', sci: 'Pavo cristatus' },
+            { src: WIKI_IMG('Haliaeetus_leucogaster_-Karwar,_Karnataka,_India-flying-8.jpg'), label: '3. White-bellied Sea Eagle', sci: 'Haliaeetus leucogaster' }
+          ],
+          videos: [
+            { label: '1. Indian Peacock Display', type: 'wiki', file: 'Peacock_Courtship_and_Mating_Ritual_in_the_Wild.webm', src: WIKI_VID('Peacock_Courtship_and_Mating_Ritual_in_the_Wild.webm') }
+          ]
+        },
+        {
+          kicker: 'ANIMALIA 14 OF 14 · CHORDATA — VERTEBRATA',
+          title: '14. Vertebrata: Mammals',
+          sub: 'Hair/fur and milk-producing mammary glands',
+          points: [
+            '<strong>Mammary glands</strong> produce milk to nourish young ones — raising survival.',
+            'Skin has <strong>hair or fur</strong>; warm-blooded; breathe with lungs.',
+            'Most give birth to live young (e.g., Tiger, Sangai deer, Polar bear, Camel, Whale, Bat).'
+          ],
+          calloutLbl: 'ADAPTATION EXAMPLES',
+          callout: 'Camel stores fat for deserts; Polar bear has thick fur for Arctic cold.',
+          photos: [
+            { src: WIKI_IMG('Panthera_tigris_tigris.jpg'), label: '1. Royal Bengal Tiger', sci: 'Panthera tigris' },
+            { src: WIKI_IMG('Sangai_Brow-antlered_Deer_Rucervus_eldii_eldii_Manipur_by_Dr._Raju_Kasambe_(3).jpg'), label: '2. Sangai Deer (Manipur)', sci: 'Rucervus eldii' },
+            { src: WIKI_IMG('Ursus_maritimus_4_1996-08-04.jpg'), label: '3. Polar Bear (Thick Fur)', sci: 'Ursus maritimus' }
+          ],
+          videos: [
+            { label: '1. Bengal Tigress Walking', type: 'wiki', file: 'A_walk_with_the_Tigress.webm', src: WIKI_VID('A_walk_with_the_Tigress.webm') }
+          ]
+        },
+        {
+          kicker: '12.7.1 HIERARCHICAL CLASSIFICATION (FIG. 12.17)',
+          title: 'Seven Levels — Just Like a House Address',
+          sub: 'Kingdom → Phylum → Class → Order → Family → Genus → Species',
+          points: [
+            'Starts at the widest group (<strong>Kingdom</strong>) and narrows down to one exact <strong>Species</strong>.',
+            'Moving down, each group has <strong>fewer members</strong> but <strong>more features in common</strong>.'
+          ],
+          table: {
+            headers: ['Rank', 'Tiger', 'Pea Plant'],
+            rows: [
+              ['Kingdom', 'Animalia', 'Plantae'],
+              ['Phylum', 'Chordata (Vertebrata)', 'Magnoliophyta'],
+              ['Class / Order', 'Mammalia / Carnivora', 'Magnoliopsida / Fabales'],
+              ['Family / Genus', 'Felidae / <strong>Panthera</strong>', 'Fabaceae / <strong>Pisum</strong>'],
+              ['Species', '<strong>P. tigris</strong>', '<strong>P. sativum</strong>']
+            ]
+          },
+          calloutLbl: 'EXAM QUESTION CHECK (Q.12)',
+          callout: 'Genus has FEWER members than Class, so members of a Genus share MORE features in common!',
+          svg: 'hierarchy'
+        },
+        {
+          kicker: '12.8 BINOMIAL NOMENCLATURE & THREE DOMAINS',
+          title: 'Scientific Naming Rules & DNA Domains',
+          sub: 'One universal Latin name for every species (Linnaeus)',
+          points: [
+            '<strong>Rule 1:</strong> Two words — <strong>Genus</strong> first, <strong>species</strong> second (e.g., <em>Panthera tigris</em>, <em>Mangifera indica</em>).',
+            '<strong>Rule 2:</strong> Genus starts with a <strong>Capital</strong> letter; species starts with a <strong>small</strong> letter.',
+            '<strong>Rule 3:</strong> Written in <em>italics</em> when printed, or <u>underlined separately</u> when handwritten.',
+            '<strong>Carl Woese (1977):</strong> used DNA to group all life into <strong>3 Domains</strong> — Bacteria, Archaea, Eukarya.'
+          ],
+          calloutLbl: 'WHY NOT VIRUSES IN 5 KINGDOMS?',
+          callout: 'Viruses have genetic material (DNA/RNA) but NO cell structure — they stay inactive outside a host cell.',
+          svg: 'binomial'
+        },
+        {
+          kicker: '12.9 FOSSILS AS EVIDENCE',
+          title: 'Fossils Reveal Life’s History in Rock Layers',
+          sub: 'Preserved remains of ancient plants and animals',
+          points: [
+            '<strong>Deeper (older) rock layers</strong> contain simpler organisms; <strong>upper (newer) layers</strong> hold complex organisms.',
+            '<strong>Stromatolites</strong> in Rajasthan & MP preserve 2.5-billion-year-old cyanobacteria fossils.',
+            '<strong>Birbal Sahni:</strong> famous Indian palaeobotanist who founded BSIP in Lucknow to study fossil plants.'
+          ],
+          calloutLbl: 'EXAM DEFINITION — FOSSILS',
+          callout: 'Fossils = preserved remains or impressions of ancient plants and animals in rock, sand, or mud.',
+          photos: [
+            { src: WIKI_IMG('Stromatolites_in_Sharkbay.jpg'), label: '1. Shark Bay Stromatolites', sci: 'Ancient Cyanobacteria Reefs' },
+            { src: WIKI_IMG('Stromatolites_at_Hamelin_Pool_in_Shark_Bay_-_Western_Australia_-_27_Aug._2014.jpg'), label: '2. Hamelin Pool Stromatolite Beds', sci: 'Earliest Evidence of Life' }
+          ]
+        },
+        {
+          kicker: '12.10 BIODIVERSITY UNDER THREAT & CLASS CHECK',
+          title: 'Protecting Phumdis, Sangai Deer & Our Planet',
+          sub: 'Loktak Lake (Manipur) & Quick Classroom Check',
+          points: [
+            'Pollution, deforestation, overuse, and climate change threaten biodiversity.',
+            '<strong>Sangai (dancing deer):</strong> endemic to floating grasslands (<strong>phumdis</strong>) in Keibul Lamjao National Park, Manipur — endangered as phumdis shrink.'
+          ],
+          quiz: [
+            { q: '1. Which feature confirms an animal is an insect (Arthropoda) and not an earthworm?', opts: ['Cylindrical body', 'Body with jointed legs', 'Bilateral symmetry'], ans: 1 },
+            { q: '2. Why is Yeast placed in Kingdom Fungi despite being unicellular?', opts: ['It has chlorophyll', 'Its cell wall is made of chitin', 'It has no nucleus'], ans: 1 },
+            { q: '3. Which group has fewer members but more features in common?', opts: ['Genus', 'Class', 'Kingdom'], ans: 0 }
+          ],
+          calloutLbl: 'AT A GLANCE',
+          callout: 'Classification organises life, traces evolution, and guides conservation of endangered species.',
+          svg: 'quiz'
+        }
+      ]
+    }
+  ];
+
+  // Load any custom chapters saved in browser localStorage
+  const CUSTOM_CH_KEY = 'studyaxiom_custom_chapters_v1';
+  try {
+    const saved = JSON.parse(localStorage.getItem(CUSTOM_CH_KEY) || '[]');
+    if (Array.isArray(saved) && saved.length) {
+      saved.forEach(ch => {
+        if (!CHAPTER_LIBRARY.some(existing => existing.id === ch.id)) {
+          CHAPTER_LIBRARY.push(ch);
+        }
+      });
+    }
+  } catch (e) {}
+
+  // Also merge any external GitHub chapters loaded via <script src="chapters/*.js">
+  if (Array.isArray(window.STUDYAXIOM_CHAPTERS)) {
+    window.STUDYAXIOM_CHAPTERS.forEach(ch => {
+      if (ch && ch.id && !CHAPTER_LIBRARY.some(existing => existing.id === ch.id)) {
+        ch._fromGitHub = true;
+        CHAPTER_LIBRARY.push(ch);
+      }
+    });
+  }
+
+  let isHomeView = true;
+  let activeChapterIdx = 0;
+  let idx = 0;
+  let hideCard = false;
+  let mediaMode = 'photos';
+  let activePhotoIdx = 0;
+  let activeVideoIdx = 0;
+  let annotateOn = false;
+  let penColor = '#facc15';
+  let libraryFilter = 'all';
+  const slideDrawings = {};
+  const quizPicked = {};
+
+  function goHome() {
+    if (!isHomeView) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
+    isHomeView = true;
+    if (annotateOn) toggleAnnotateMode();
+    document.getElementById('app-shell').classList.add('is-home-mode');
+    document.getElementById('home-portal').classList.add('is-active');
+    document.getElementById('active-ch-badge').textContent = 'CLASSROOM PORTAL';
+    document.getElementById('crumb-text').textContent = 'www.studyaxiom.in · Class 9 & 10 Maths & Science';
+    renderHomePortal();
+  }
+
+  function launchChapter(ci, openNotesDirectly = false) {
+    activeChapterIdx = ci;
+    idx = 0;
+    mediaMode = 'photos';
+    activePhotoIdx = 0;
+    activeVideoIdx = 0;
+    isHomeView = false;
+    document.getElementById('app-shell').classList.remove('is-home-mode');
+    document.getElementById('home-portal').classList.remove('is-active');
+    render();
+    if (openNotesDirectly) {
+      openKoboNotes();
+    }
+  }
+
+  function filterHomeLibrary(subj, btn) {
+    libraryFilter = subj;
+    document.querySelectorAll('#home-subject-filters .btn').forEach(b => b.classList.remove('is-active'));
+    if (btn) btn.classList.add('is-active');
+    renderHomePortal();
+  }
+
+  function renderHomePortal() {
+    const container = document.getElementById('home-chapter-cards');
+    const countTag = document.getElementById('portal-count-tag');
+    if (!container) return;
+    const filtered = CHAPTER_LIBRARY.map((c, ci) => ({ c, ci })).filter(
+      ({ c }) => libraryFilter === 'all' || c.subject === libraryFilter
+    );
+    if (countTag) {
+      countTag.textContent = `${filtered.length} CHAPTER${filtered.length === 1 ? '' : 'S'} READY`;
+    }
+    container.innerHTML = filtered.map(({ c, ci }) => `
+      <article class="chapter-card">
+        <div>
+          <div class="chapter-card-top">
+            <span class="chapter-card-badge">${c.badge}</span>
+            <span class="chapter-card-source">${c.slides.length} SLIDES · ${c._fromGitHub ? 'GITHUB MODULE' : 'BUILT-IN'}</span>
+          </div>
+          <h2 class="chapter-card-title">${c.title}</h2>
+          <p class="chapter-card-desc">${c.subtitle}</p>
+        </div>
+        <div class="chapter-card-actions">
+          <button type="button" class="btn is-primary" style="flex:1;" onclick="launchChapter(${ci}, false)">
+            ▶ Present Slides
+          </button>
+          <button type="button" class="btn" onclick="launchChapter(${ci}, true)" title="Open Kobo Teacher Notes">
+            Kobo Notes
+          </button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function getActiveChapter() {
+    return CHAPTER_LIBRARY[activeChapterIdx] || CHAPTER_LIBRARY[0];
+  }
+
+  function getSlides() {
+    return getActiveChapter().slides;
+  }
+
+  function buildSvg(type) {
+    switch (type) {
+      case 'hero':
+        return `<svg viewBox="0 0 920 560" font-weight="800" text-anchor="middle">
+          <circle cx="460" cy="280" r="215" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="12 8"/>
+          <circle cx="460" cy="280" r="122" fill="#162238" stroke="#4ade80" stroke-width="5"/>
+          <text x="460" y="270" fill="#4ade80" font-size="25">WHITTAKER'S</text>
+          <text x="460" y="308" fill="#f8fafc" font-size="31">5 KINGDOMS</text>
+          <rect x="330" y="18" width="260" height="72" rx="14" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="460" y="63" fill="#38bdf8" font-size="27">1. MONERA</text>
+          <rect x="645" y="145" width="250" height="72" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="770" y="190" fill="#4ade80" font-size="27">2. PROTISTA</text>
+          <rect x="600" y="425" width="260" height="72" rx="14" fill="#162238" stroke="#facc15" stroke-width="4"/>
+          <text x="730" y="470" fill="#facc15" font-size="27">3. FUNGI</text>
+          <rect x="60" y="425" width="260" height="72" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="190" y="470" fill="#4ade80" font-size="27">4. PLANTAE</text>
+          <rect x="25" y="145" width="250" height="72" rx="14" fill="#162238" stroke="#fb7185" stroke-width="4"/>
+          <text x="150" y="190" fill="#fb7185" font-size="27">5. ANIMALIA</text>
+        </svg>`;
+      case 'criteria':
+        return `<svg viewBox="0 0 920 540" font-weight="800">
+          <rect x="25" y="25" width="420" height="108" rx="14" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="50" y="72" fill="#38bdf8" font-size="25">1. External Features</text>
+          <text x="50" y="110" fill="#f8fafc" font-size="21">Shape, size, body parts</text>
+          <rect x="475" y="25" width="420" height="108" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="500" y="72" fill="#4ade80" font-size="25">2. Nutrition Mode</text>
+          <text x="500" y="110" fill="#f8fafc" font-size="21">Autotroph vs Heterotroph</text>
+          <rect x="25" y="152" width="420" height="108" rx="14" fill="#162238" stroke="#facc15" stroke-width="4"/>
+          <text x="50" y="199" fill="#facc15" font-size="25">3. Internal Structure</text>
+          <text x="50" y="237" fill="#f8fafc" font-size="21">Skeleton, tissues, organs</text>
+          <rect x="475" y="152" width="420" height="108" rx="14" fill="#162238" stroke="#fb7185" stroke-width="4"/>
+          <text x="500" y="199" fill="#fb7185" font-size="25">4. Cell Structure</text>
+          <text x="500" y="237" fill="#f8fafc" font-size="21">Prokaryote/Eukaryote, wall</text>
+          <rect x="25" y="279" width="420" height="108" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="50" y="326" fill="#4ade80" font-size="25">5. Ecological Role</text>
+          <text x="50" y="364" fill="#f8fafc" font-size="21">Producer, consumer, decomposer</text>
+          <rect x="475" y="279" width="420" height="108" rx="14" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="500" y="326" fill="#38bdf8" font-size="25">6. Reproduction</text>
+          <text x="500" y="364" fill="#f8fafc" font-size="21">Asexual or Sexual</text>
+          <rect x="130" y="408" width="660" height="108" rx="16" fill="#0f1726" stroke="#facc15" stroke-width="5"/>
+          <text x="460" y="454" text-anchor="middle" fill="#facc15" font-size="28">7. GENETIC SIMILARITY (DNA)</text>
+          <text x="460" y="492" text-anchor="middle" fill="#f8fafc" font-size="22">Shows shared common ancestors</text>
+        </svg>`;
+      case 'timeline':
+        return `<svg viewBox="0 0 920 540" font-weight="800">
+          <line x1="85" y1="45" x2="85" y2="495" stroke="#38bdf8" stroke-width="6"/>
+          <circle cx="85" cy="75" r="14" fill="#fb7185"/>
+          <rect x="125" y="40" width="765" height="72" rx="12" fill="#162238" stroke="#2c3e5e" stroke-width="3"/>
+          <text x="150" y="85" fill="#fb7185" font-size="24">4th c. BCE · Aristotle</text>
+          <text x="465" y="85" fill="#f8fafc" font-size="23">Land, Water, Air habitat</text>
+          <circle cx="85" cy="172" r="14" fill="#facc15"/>
+          <rect x="125" y="137" width="765" height="72" rx="12" fill="#162238" stroke="#2c3e5e" stroke-width="3"/>
+          <text x="150" y="182" fill="#facc15" font-size="24">1758 · Linnaeus (2)</text>
+          <text x="465" y="182" fill="#f8fafc" font-size="23">Plantae &amp; Animalia</text>
+          <circle cx="85" cy="269" r="14" fill="#38bdf8"/>
+          <rect x="125" y="234" width="765" height="72" rx="12" fill="#162238" stroke="#2c3e5e" stroke-width="3"/>
+          <text x="150" y="279" fill="#38bdf8" font-size="24">1866 · Haeckel (3)</text>
+          <text x="465" y="279" fill="#f8fafc" font-size="23">+ Protista (Unicellular)</text>
+          <circle cx="85" cy="366" r="14" fill="#4ade80"/>
+          <rect x="125" y="331" width="765" height="72" rx="12" fill="#162238" stroke="#2c3e5e" stroke-width="3"/>
+          <text x="150" y="376" fill="#4ade80" font-size="24">1938 · Copeland (4)</text>
+          <text x="465" y="376" fill="#f8fafc" font-size="23">+ Monera (Prokaryotes)</text>
+          <circle cx="85" cy="465" r="16" fill="#38bdf8"/>
+          <rect x="125" y="428" width="765" height="78" rx="12" fill="#0f1726" stroke="#38bdf8" stroke-width="4"/>
+          <text x="150" y="476" fill="#38bdf8" font-size="25">1969 · Whittaker (5)</text>
+          <text x="465" y="476" fill="#facc15" font-size="24">+ Fungi (5 Kingdoms)</text>
+        </svg>`;
+      case 'conceptMap':
+        return `<svg viewBox="0 0 960 580" font-weight="800" text-anchor="middle">
+          <rect x="210" y="14" width="540" height="62" rx="12" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="480" y="53" fill="#f8fafc" font-size="26">LIVING ORGANISMS (Cell Type)</text>
+          <path d="M480 76 L480 105 L180 105 L180 135 M480 105 L680 105 L680 135" fill="none" stroke="#38bdf8" stroke-width="4"/>
+          <rect x="30" y="135" width="300" height="96" rx="14" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="180" y="172" fill="#cbd5e1" font-size="20">No Nuclear Wall</text>
+          <text x="180" y="212" fill="#38bdf8" font-size="29">1. MONERA</text>
+          <rect x="480" y="135" width="400" height="64" rx="12" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="680" y="175" fill="#f8fafc" font-size="24">Eukaryotes (True Nucleus)</text>
+          <path d="M680 199 L680 232 L340 232 L340 264 M680 232 L720 232 L720 264" fill="none" stroke="#4ade80" stroke-width="4"/>
+          <rect x="190" y="264" width="300" height="96" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="340" y="301" fill="#cbd5e1" font-size="20">1 Cell (Unicellular)</text>
+          <text x="340" y="341" fill="#4ade80" font-size="29">2. PROTISTA</text>
+          <rect x="530" y="264" width="380" height="64" rx="12" fill="#162238" stroke="#facc15" stroke-width="4"/>
+          <text x="720" y="304" fill="#f8fafc" font-size="24">Multicellular (Cell Wall?)</text>
+          <path d="M720 328 L720 392 L170 392 L170 426 M480 392 L480 426 M790 392 L790 426" fill="none" stroke="#facc15" stroke-width="4"/>
+          <rect x="25" y="426" width="290" height="122" rx="14" fill="#162238" stroke="#facc15" stroke-width="4"/>
+          <text x="170" y="465" fill="#cbd5e1" font-size="19">Chitin Wall · Decomposer</text>
+          <text x="170" y="505" fill="#facc15" font-size="29">3. FUNGI</text>
+          <rect x="335" y="426" width="290" height="122" rx="14" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="480" y="465" fill="#cbd5e1" font-size="19">Cellulose Wall · Producer</text>
+          <text x="480" y="505" fill="#4ade80" font-size="29">4. PLANTAE</text>
+          <rect x="645" y="426" width="290" height="122" rx="14" fill="#162238" stroke="#fb7185" stroke-width="4"/>
+          <text x="790" y="465" fill="#cbd5e1" font-size="19">No Cell Wall · Consumer</text>
+          <text x="790" y="505" fill="#fb7185" font-size="29">5. ANIMALIA</text>
+        </svg>`;
+      case 'animalSplit':
+        return `<svg viewBox="0 0 920 540" font-weight="800" text-anchor="middle">
+          <rect x="230" y="28" width="460" height="76" rx="14" fill="#162238" stroke="#38bdf8" stroke-width="4"/>
+          <text x="460" y="76" fill="#f8fafc" font-size="30">KINGDOM ANIMALIA</text>
+          <path d="M460 104 L460 142 L220 142 L220 180 M460 142 L700 142 L700 180" fill="none" stroke="#38bdf8" stroke-width="5"/>
+          <rect x="35" y="180" width="370" height="305" rx="18" fill="#162238" stroke="#fb7185" stroke-width="4"/>
+          <text x="220" y="238" fill="#fb7185" font-size="29">NON-CHORDATA</text>
+          <text x="220" y="285" fill="#f8fafc" font-size="25">NO Notochord</text>
+          <text x="220" y="345" fill="#cbd5e1" font-size="23">Groups 01 to 08</text>
+          <text x="220" y="395" fill="#cbd5e1" font-size="22">(Sponges to Starfish)</text>
+          <rect x="515" y="180" width="370" height="305" rx="18" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="700" y="238" fill="#4ade80" font-size="29">CHORDATA</text>
+          <text x="700" y="285" fill="#f8fafc" font-size="25">HAS Notochord Rod</text>
+          <rect x="580" y="315" width="240" height="22" rx="11" fill="#facc15"/>
+          <text x="700" y="390" fill="#cbd5e1" font-size="23">Groups 09 to 14</text>
+          <text x="700" y="430" fill="#cbd5e1" font-size="22">(Amphioxus + 5 Vertebrates)</text>
+        </svg>`;
+      case 'hierarchy':
+        return `<svg viewBox="0 0 920 540" font-weight="800" text-anchor="middle">
+          <text x="460" y="45" fill="#38bdf8" font-size="27">CLASSIFICATION PYRAMID (WIDEST → MOST SPECIFIC)</text>
+          <rect x="90" y="70" width="740" height="54" rx="10" fill="#162238" stroke="#fb7185" stroke-width="3"/><text x="460" y="106" fill="#fb7185" font-size="24">1. KINGDOM — Animalia (Most Members)</text>
+          <rect x="135" y="134" width="650" height="54" rx="10" fill="#162238" stroke="#facc15" stroke-width="3"/><text x="460" y="170" fill="#f8fafc" font-size="24">2. PHYLUM — Chordata (Vertebrata)</text>
+          <rect x="180" y="198" width="560" height="54" rx="10" fill="#162238" stroke="#4ade80" stroke-width="3"/><text x="460" y="234" fill="#f8fafc" font-size="24">3. CLASS — Mammalia</text>
+          <rect x="225" y="262" width="470" height="54" rx="10" fill="#162238" stroke="#38bdf8" stroke-width="3"/><text x="460" y="298" fill="#f8fafc" font-size="24">4. ORDER — Carnivora</text>
+          <rect x="265" y="326" width="390" height="54" rx="10" fill="#162238" stroke="#c084fc" stroke-width="3"/><text x="460" y="362" fill="#f8fafc" font-size="24">5. FAMILY — Felidae</text>
+          <rect x="295" y="390" width="330" height="54" rx="10" fill="#162238" stroke="#facc15" stroke-width="4"/><text x="460" y="426" fill="#facc15" font-size="24">6. GENUS — Panthera</text>
+          <rect x="315" y="454" width="290" height="56" rx="10" fill="#0f1726" stroke="#4ade80" stroke-width="5"/><text x="460" y="490" fill="#4ade80" font-size="24">7. SPECIES — P. tigris</text>
+        </svg>`;
+      case 'binomial':
+        return `<svg viewBox="0 0 920 540" font-weight="800" text-anchor="middle">
+          <rect x="55" y="55" width="810" height="190" rx="18" fill="#162238" stroke="#38bdf8" stroke-width="5"/>
+          <text x="310" y="155" fill="#facc15" font-style="italic" font-size="56">Panthera</text>
+          <text x="625" y="155" fill="#38bdf8" font-style="italic" font-size="56">tigris</text>
+          <text x="310" y="215" fill="#f8fafc" font-size="24">GENUS (Capital P)</text>
+          <text x="625" y="215" fill="#f8fafc" font-size="24">SPECIES (small t)</text>
+          <rect x="55" y="285" width="810" height="195" rx="18" fill="#0f1726" stroke="#4ade80" stroke-width="4"/>
+          <text x="460" y="345" fill="#4ade80" font-size="28">THREE DOMAINS OF LIFE (WOESE, 1977)</text>
+          <text x="460" y="405" fill="#f8fafc" font-size="27">1. Bacteria   ·   2. Archaea   ·   3. Eukarya</text>
+          <text x="460" y="450" fill="#cbd5e1" font-size="22">Based on DNA genetic comparison inside cells</text>
+        </svg>`;
+      case 'quiz':
+        return `<svg viewBox="0 0 920 210" font-weight="800" text-anchor="middle">
+          <rect x="25" y="15" width="870" height="180" rx="16" fill="#162238" stroke="#4ade80" stroke-width="4"/>
+          <text x="460" y="75" fill="#4ade80" font-size="29">KEIBUL LAMJAO NATIONAL PARK (MANIPUR)</text>
+          <text x="460" y="125" fill="#f8fafc" font-size="24">Floating Grasslands (Phumdis) = Home of Endangered Sangai Deer</text>
+          <text x="460" y="168" fill="#facc15" font-size="22">Tap the answers below to check your class!</text>
+        </svg>`;
+      default:
+        return '';
+    }
+  }
+
+  window.handlePhotoError = function(imgEl, label, sci) {
+    const frame = imgEl.parentElement;
+    if (!frame) return;
+    imgEl.remove();
+    const box = document.createElement('div');
+    box.className = 'photo-fallback';
+    box.innerHTML = `<div style="font-size:1.35em;margin-bottom:0.4rem;">${label}</div><div style="font-size:0.85em;color:#facc15;font-style:italic;">(${sci})</div>`;
+    frame.appendChild(box);
+  };
+
+  window.selectSpecimenPhoto = function(pIdx) {
+    activePhotoIdx = pIdx;
+    render();
+  };
+
+  window.selectSpecimenVideo = function(vIdx) {
+    activeVideoIdx = vIdx;
+    render();
+  };
+
+  function render() {
+    const ch = getActiveChapter();
+    const slides = getSlides();
+    const s = slides[idx];
+
+    document.getElementById('active-ch-badge').textContent = ch.badge;
+    document.getElementById('crumb-text').textContent = s.title;
+    document.getElementById('kicker').textContent = s.kicker;
+    const h1 = document.getElementById('slide-title');
+    h1.textContent = s.title;
+    h1.classList.toggle('is-hero', Boolean(s.hero));
+    document.getElementById('banner-title').textContent = s.title;
+    document.getElementById('slide-sub').textContent = s.sub;
+
+    document.getElementById('points-list').innerHTML = s.points
+      .map(p => `<li class="point-item"><span class="point-bullet"></span><span>${p}</span></li>`)
+      .join('');
+
+    const tableHost = document.getElementById('table-host');
+    if (s.table) {
+      const ths = s.table.headers.map(h => `<th>${h}</th>`).join('');
+      const trs = s.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+      tableHost.innerHTML = `<table class="tv-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    } else {
+      tableHost.innerHTML = '';
+    }
+
+    document.getElementById('callout-lbl').textContent = s.calloutLbl;
+    document.getElementById('callout-txt').textContent = s.callout;
+
+    const svgHost = document.getElementById('svg-host');
+    const photoStage = document.getElementById('photo-stage');
+    const photoFrame = document.getElementById('photo-frame');
+    const photoCaptionBar = document.getElementById('photo-caption-bar');
+    const specimenTabs = document.getElementById('specimen-tabs');
+    const videoStage = document.getElementById('video-stage');
+    const videoFrame = document.getElementById('video-frame');
+    const videoTabs = document.getElementById('video-tabs');
+    const btnVideo = document.getElementById('btn-watch-video');
+    const btnPhotos = document.getElementById('btn-view-photos');
+    const btnDiagram = document.getElementById('btn-view-diagram');
+    const statusTag = document.getElementById('visual-status');
+
+    const oldVid = videoFrame.querySelector('video');
+    if (oldVid) {
+      oldVid.pause();
+      oldVid.removeAttribute('src');
+    }
+    videoFrame.innerHTML = '';
+
+    if (s.mathSteps) {
+      photoStage.classList.remove('is-shown');
+      videoStage.classList.remove('is-shown');
+      btnVideo.style.display = 'none';
+      btnPhotos.style.display = 'none';
+      btnDiagram.style.display = 'none';
+      statusTag.textContent = 'STEP-BY-STEP BOARD DERIVATION';
+      svgHost.style.display = 'flex';
+      svgHost.innerHTML = `<div class="math-board">${s.mathSteps.map(st => `
+        <div class="math-step">
+          <div class="math-step-lbl">${st.label}</div>
+          <div class="math-step-eq">${st.eq}</div>
+        </div>
+      `).join('')}</div>`;
+    } else if (s.quiz) {
+      photoStage.classList.remove('is-shown');
+      videoStage.classList.remove('is-shown');
+      btnVideo.style.display = 'none';
+      btnPhotos.style.display = 'none';
+      btnDiagram.style.display = 'none';
+      statusTag.textContent = 'CONSERVATION & EXAM QUICK CHECK';
+      const qHtml = s.quiz.map((qItem, qi) => {
+        const key = `${ch.id}-${idx}-${qi}`;
+        const picked = quizPicked[key];
+        const opts = qItem.opts.map((opt, oi) => {
+          let cls = 'quiz-btn';
+          if (picked !== undefined) {
+            if (oi === qItem.ans) cls += ' ok';
+            else if (oi === picked) cls += ' no';
+          }
+          return `<button type="button" class="${cls}" onclick="pickQuiz('${key}',${oi})">${opt}</button>`;
+        }).join('');
+        return `<div class="quiz-card"><p class="quiz-q">${qItem.q}</p><div class="quiz-opts">${opts}</div></div>`;
+      }).join('');
+      svgHost.style.display = 'flex';
+      svgHost.innerHTML = `<div style="display:flex;flex-direction:column;width:100%;height:100%;justify-content:center;gap:0.5rem;">${buildSvg(s.svg)}<div class="quiz-wrap">${qHtml}</div></div>`;
+    } else if (s.photos || (s.videos && s.videos.length)) {
+      const hasVideo = Boolean(s.videos && s.videos.length);
+      btnVideo.style.display = hasVideo ? 'inline-flex' : 'none';
+      btnPhotos.style.display = (s.photos && hasVideo) ? 'inline-flex' : 'none';
+      btnDiagram.style.display = s.svg ? 'inline-flex' : 'none';
+
+      btnVideo.classList.toggle('is-active', mediaMode === 'video');
+      btnPhotos.classList.toggle('is-active', mediaMode === 'photos');
+      btnDiagram.classList.toggle('is-active', mediaMode === 'diagram');
+
+      if (mediaMode === 'video' && hasVideo) {
+        photoStage.classList.remove('is-shown');
+        svgHost.style.display = 'none';
+        const safeVIdx = Math.max(0, Math.min(s.videos.length - 1, activeVideoIdx));
+        const vObj = s.videos[safeVIdx];
+
+        videoTabs.innerHTML = s.videos.length > 1
+          ? s.videos.map((item, vi) => `
+              <button type="button" role="tab" aria-selected="${vi === safeVIdx}" class="specimen-tab-btn ${vi === safeVIdx ? 'is-active' : ''}" onclick="selectSpecimenVideo(${vi})">
+                ${item.label}
+              </button>
+            `).join('')
+          : '';
+
+        statusTag.textContent = 'LOADING SPECIMEN VIDEO...';
+        const vidEl = document.createElement('video');
+        vidEl.autoplay = true;
+        vidEl.loop = true;
+        vidEl.muted = true;
+        vidEl.playsInline = true;
+        vidEl.controls = true;
+
+        const showVideoFallback = () => {
+          videoFrame.innerHTML = `<div style="text-align:center;padding:2rem;max-width:560px;">
+            <p style="font-size:1.5rem;font-weight:800;color:#facc15;margin-bottom:0.75rem;">Video Stream Blocked in Preview Frame</p>
+            <p style="font-size:1.15rem;color:#cbd5e1;margin-bottom:1.25rem;">Open this page in Safari/Chrome on your iPad Pro, or open the Wikimedia video page directly:</p>
+            <a href="${WIKI_PAGE(vObj.file)}" target="_blank" rel="noopener" class="btn is-primary" style="text-decoration:none;">Open Video on Wikimedia Commons ↗</a>
+          </div>`;
+          statusTag.textContent = 'EXTERNAL LINK READY';
+        };
+
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(vObj.file)}&prop=videoinfo&viprop=derivatives|url&format=json&origin=*`;
+        fetch(apiUrl)
+          .then(r => r.json())
+          .then(data => {
+            const pages = data?.query?.pages || {};
+            const page = Object.values(pages)[0];
+            const vi = page?.videoinfo?.[0];
+            const derivs = vi?.derivatives || [];
+            const mp4 = derivs.find(d => d.type && d.type.includes('mp4'));
+            const webm = derivs.find(d => d.type && d.type.includes('webm'));
+            const chosenSrc = (mp4 && mp4.src) || (webm && webm.src) || (vi && vi.url) || vObj.src;
+            const fallbackSrc = (webm && webm.src && webm.src !== chosenSrc) ? webm.src : (vi && vi.url && vi.url !== chosenSrc ? vi.url : '');
+
+            let triedAlt = false;
+            vidEl.onerror = () => {
+              if (!triedAlt && fallbackSrc) {
+                triedAlt = true;
+                vidEl.src = fallbackSrc;
+                vidEl.load();
+              } else {
+                showVideoFallback();
+              }
+            };
+            vidEl.onloadeddata = () => {
+              statusTag.textContent = `LIVE VIDEO (${safeVIdx + 1} OF ${s.videos.length})`;
+            };
+            vidEl.src = chosenSrc;
+            videoFrame.appendChild(vidEl);
+            vidEl.play().catch(() => {});
+          })
+          .catch(() => {
+            vidEl.onerror = showVideoFallback;
+            vidEl.onloadeddata = () => {
+              statusTag.textContent = `LIVE VIDEO (${safeVIdx + 1} OF ${s.videos.length})`;
+            };
+            vidEl.src = vObj.src;
+            videoFrame.appendChild(vidEl);
+            vidEl.play().catch(() => {});
+          });
+
+        videoStage.classList.add('is-shown');
+      } else if (mediaMode === 'diagram' && s.svg) {
+        photoStage.classList.remove('is-shown');
+        videoStage.classList.remove('is-shown');
+        svgHost.innerHTML = buildSvg(s.svg);
+        svgHost.style.display = 'flex';
+        statusTag.textContent = 'TEXTBOOK DIAGRAM';
+      } else if (s.photos) {
+        videoStage.classList.remove('is-shown');
+        svgHost.style.display = 'none';
+        const safeIdx = Math.max(0, Math.min(s.photos.length - 1, activePhotoIdx));
+        const p = s.photos[safeIdx];
+        photoFrame.innerHTML = `<img src="${p.src}" alt="${p.label}" loading="eager" referrerpolicy="no-referrer" onerror="handlePhotoError(this, '${p.label.replace(/'/g, "\\'")}', '${p.sci.replace(/'/g, "\\'")}')">`;
+        photoCaptionBar.innerHTML = `<div>${p.label}</div><span>${p.sci}</span>`;
+        specimenTabs.innerHTML = s.photos.map((item, pi) => `
+          <button type="button" role="tab" aria-selected="${pi === safeIdx}" class="specimen-tab-btn ${pi === safeIdx ? 'is-active' : ''}" onclick="selectSpecimenPhoto(${pi})">
+            ${item.label}
+          </button>
+        `).join('');
+        photoStage.classList.add('is-shown');
+        statusTag.textContent = `SPECIMEN ${safeIdx + 1} OF ${s.photos.length}`;
+      }
+    } else {
+      photoStage.classList.remove('is-shown');
+      videoStage.classList.remove('is-shown');
+      btnVideo.style.display = 'none';
+      btnPhotos.style.display = 'none';
+      btnDiagram.style.display = 'none';
+      statusTag.textContent = 'TEXTBOOK CONCEPT DIAGRAM';
+      svgHost.style.display = 'flex';
+      svgHost.innerHTML = buildSvg(s.svg);
+    }
+
+    document.getElementById('slide-grid').classList.toggle('hide-card', hideCard);
+    document.getElementById('counter').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    document.getElementById('progress-fill').style.width = `${((idx + 1) / slides.length) * 100}%`;
+    document.getElementById('btn-prev').disabled = idx === 0;
+    document.getElementById('btn-next').disabled = idx === slides.length - 1;
+
+    restoreAnnotationsForSlide(`${ch.id}-${idx}`);
+  }
+
+  function nextSlide() {
+    const slides = getSlides();
+    if (idx < slides.length - 1) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+      idx++;
+      mediaMode = 'photos';
+      activePhotoIdx = 0;
+      activeVideoIdx = 0;
+      render();
+    }
+  }
+
+  function prevSlide() {
+    if (idx > 0) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+      idx--;
+      mediaMode = 'photos';
+      activePhotoIdx = 0;
+      activeVideoIdx = 0;
+      render();
+    }
+  }
+
+  function goTo(target) {
+    const slides = getSlides();
+    saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    idx = Math.max(0, Math.min(slides.length - 1, target));
+    mediaMode = 'photos';
+    activePhotoIdx = 0;
+    activeVideoIdx = 0;
+    closeAllModals();
+    render();
+  }
+
+  function seekProgress(e) {
+    const slides = getSlides();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+    goTo(Math.floor(pct * slides.length));
+  }
+
+  function toggleInfoCard() {
+    hideCard = !hideCard;
+    document.getElementById('btn-hide-card').classList.toggle('is-active', hideCard);
+    document.getElementById('hide-card-lbl').textContent = hideCard ? 'Show Card' : 'Hide Card';
+    render();
+  }
+
+  function setMediaMode(mode) {
+    mediaMode = mode;
+    render();
+  }
+
+  function pickQuiz(key, oi) {
+    quizPicked[key] = oi;
+    render();
+  }
+
+  function toggleFull() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // --- CHAPTER LIBRARY & IMPORT ---
+  function openChapters() {
+    closeAllModals();
+    renderChapterCards();
+    document.getElementById('chapters-modal').classList.add('is-open');
+  }
+
+  function filterLibrary(subj, btn) {
+    libraryFilter = subj;
+    document.querySelectorAll('#subject-filters .btn').forEach(b => b.classList.remove('is-active'));
+    if (btn) btn.classList.add('is-active');
+    renderChapterCards();
+  }
+
+  function renderChapterCards() {
+    const body = document.getElementById('chapters-body');
+    const filtered = CHAPTER_LIBRARY.map((c, ci) => ({ c, ci })).filter(
+      ({ c }) => libraryFilter === 'all' || c.subject === libraryFilter
+    );
+    body.innerHTML = filtered.map(({ c, ci }) => `
+      <button type="button" class="grid-item ${ci === activeChapterIdx ? 'is-cur' : ''}" onclick="switchChapter(${ci})">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#38bdf8;font-weight:700;">${c.badge} · ${c.slides.length} SLIDES</div>
+        <div style="font-size:1.2rem;font-weight:800;margin:0.3rem 0;">${c.title}</div>
+        <div style="font-size:0.88rem;color:#cbd5e1;">${c.subtitle}</div>
+      </button>
+    `).join('');
+  }
+
+  function switchChapter(ci) {
+    if (!isHomeView) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
+    closeAllModals();
+    launchChapter(ci, false);
+  }
+
+  function openImportModal() {
+    closeAllModals();
+    document.getElementById('import-modal').classList.add('is-open');
+  }
+
+  function parseChapterTextarea() {
+    const raw = document.getElementById('import-json-text').value.trim();
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed.title || !Array.isArray(parsed.slides) || !parsed.slides.length) {
+      return null;
+    }
+    parsed.id = parsed.id || `custom-${Date.now()}`;
+    parsed.subject = parsed.subject || 'c9-sci';
+    parsed.badge = parsed.badge || 'CUSTOM CHAPTER';
+    parsed.subtitle = parsed.subtitle || `${parsed.slides.length} Slides`;
+    return parsed;
+  }
+
+  function downloadChapterAsGitHubJs() {
+    try {
+      const parsed = parseChapterTextarea();
+      if (!parsed) return;
+      const jsContent = `window.STUDYAXIOM_CHAPTERS = window.STUDYAXIOM_CHAPTERS || [];\nwindow.STUDYAXIOM_CHAPTERS.push(${JSON.stringify(parsed, null, 2)});\n`;
+      const blob = new Blob([jsContent], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${parsed.id}.js`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (e) {}
+  }
+
+  function exportFullBackup() {
+    const blob = new Blob([JSON.stringify(CHAPTER_LIBRARY, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `studyaxiom-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importChapterFromTextarea() {
+    try {
+      const parsed = parseChapterTextarea();
+      if (!parsed) return;
+      const existingIdx = CHAPTER_LIBRARY.findIndex(c => c.id === parsed.id);
+      if (existingIdx >= 0) {
+        CHAPTER_LIBRARY[existingIdx] = parsed;
+        switchChapter(existingIdx);
+      } else {
+        CHAPTER_LIBRARY.push(parsed);
+        const existing = JSON.parse(localStorage.getItem(CUSTOM_CH_KEY) || '[]');
+        existing.push(parsed);
+        localStorage.setItem(CUSTOM_CH_KEY, JSON.stringify(existing));
+        switchChapter(CHAPTER_LIBRARY.length - 1);
+      }
+    } catch (e) {}
+  }
+
+  // --- SLIDE OVERVIEW GRID ---
+  function openGrid() {
+    closeAllModals();
+    const ch = getActiveChapter();
+    document.getElementById('grid-modal-title').textContent = `${ch.badge}: ${ch.title} (${ch.slides.length} Slides)`;
+    const body = document.getElementById('grid-body');
+    body.innerHTML = ch.slides.map((s, i) => `
+      <button type="button" class="grid-item ${i === idx ? 'is-cur' : ''}" onclick="goTo(${i})">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#38bdf8;font-weight:700;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
+        <div style="font-size:1.15rem;font-weight:800;margin:0.25rem 0;">${s.title}</div>
+        <div style="font-size:0.85rem;color:#cbd5e1;">${s.kicker}</div>
+      </button>
+    `).join('');
+    document.getElementById('grid-modal').classList.add('is-open');
+  }
+
+  // --- AUTO-GENERATED MONOCHROME KOBO TEACHER NOTES ---
+  function openKoboNotes() {
+    closeAllModals();
+    const ch = getActiveChapter();
+    const sheet = document.getElementById('kobo-sheet');
+    const cardsHtml = ch.slides.map((s, i) => `
+      <div class="kobo-card">
+        <div style="font-family:Arial,sans-serif;font-size:0.82rem;font-weight:800;text-transform:uppercase;border-bottom:1px solid #000;padding-bottom:0.2rem;margin-bottom:0.4rem;">
+          Slide ${String(i + 1).padStart(2, '0')} · ${s.kicker}
+        </div>
+        <h3 style="border:0;margin:0 0 0.35rem 0;">${s.title}</h3>
+        ${s.say ? `<div class="kobo-say"><strong>Say to Class:</strong> "${s.say}"</div>` : ''}
+        <ul style="margin:0.4rem 0 0.4rem 1.2rem;padding:0;">
+          ${s.points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        <p style="margin:0.35rem 0 0 0;font-family:Arial,sans-serif;font-size:0.92rem;"><strong>${s.calloutLbl}:</strong> ${s.callout}</p>
+      </div>
+    `).join('');
+
+    sheet.innerHTML = `
+      <div style="border-top:4px solid #000;border-bottom:4px solid #000;padding:0.75rem 0;margin-bottom:1.25rem;">
+        <div style="font-family:Arial,sans-serif;font-size:0.85rem;font-weight:800;text-transform:uppercase;">StudyAxiom Kobo E-Reader Teacher's Guide</div>
+        <h2 style="border:0;margin:0.2rem 0;font-size:1.65rem;">${ch.badge} — ${ch.title}</h2>
+        <p style="margin:0;">${ch.subtitle}</p>
+      </div>
+      ${cardsHtml}
+    `;
+    document.getElementById('kobo-modal').classList.add('is-open');
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('is-open'));
+  }
+
+  // --- APPLE PENCIL / TOUCH ANNOTATION ENGINE ---
+  const annCanvas = document.getElementById('annotation-canvas');
+  const annCtx = annCanvas.getContext('2d');
+  let drawing = false;
+
+  function resizeAnnotationCanvas() {
+    const prev = annCanvas.toDataURL();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    annCanvas.width = Math.floor(window.innerWidth * dpr);
+    annCanvas.height = Math.floor(window.innerHeight * dpr);
+    annCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    annCtx.lineCap = 'round';
+    annCtx.lineJoin = 'round';
+    const img = new Image();
+    img.onload = () => annCtx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight);
+    img.src = prev;
+  }
+
+  function toggleAnnotateMode() {
+    annotateOn = !annotateOn;
+    annCanvas.classList.toggle('is-drawing', annotateOn);
+    document.getElementById('pen-toolbar').classList.toggle('is-open', annotateOn);
+    document.getElementById('btn-annotate').classList.toggle('is-pen-active', annotateOn);
+    document.getElementById('annotate-lbl').textContent = annotateOn ? 'Drawing ON' : 'Annotate';
+  }
+
+  function setPenColor(hex, btn) {
+    penColor = hex;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('is-selected'));
+    if (btn) btn.classList.add('is-selected');
+  }
+
+  function clearAnnotations() {
+    annCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    delete slideDrawings[`${getActiveChapter().id}-${idx}`];
+  }
+
+  function saveAnnotationsForSlide(key) {
+    slideDrawings[key] = annCanvas.toDataURL();
+  }
+
+  function restoreAnnotationsForSlide(key) {
+    annCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (slideDrawings[key]) {
+      const img = new Image();
+      img.onload = () => annCtx.drawImage(img, 0, 0, window.innerWidth, window.innerHeight);
+      img.src = slideDrawings[key];
+    }
+  }
+
+  annCanvas.addEventListener('pointerdown', (e) => {
+    if (!annotateOn) return;
+    drawing = true;
+    annCtx.strokeStyle = penColor;
+    annCtx.lineWidth = e.pointerType === 'pen' ? Math.max(3, (e.pressure || 0.5) * 9) : 5;
+    annCtx.beginPath();
+    annCtx.moveTo(e.clientX, e.clientY);
+  });
+
+  annCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !annotateOn) return;
+    annCtx.lineWidth = e.pointerType === 'pen' ? Math.max(3, (e.pressure || 0.5) * 9) : 5;
+    annCtx.lineTo(e.clientX, e.clientY);
+    annCtx.stroke();
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (drawing) {
+      drawing = false;
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
+  });
+
+  // Keyboard & iPad Touch Swipe Navigation
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') {
+      if (e.key === 'Escape') closeAllModals();
+      return;
+    }
+    const anyModal = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('is-open'));
+    if (anyModal) {
+      if (e.key === 'Escape') closeAllModals();
+      return;
+    }
+    if (isHomeView) {
+      if (e.key === 'f' || e.key === 'F') toggleFull();
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+        e.preventDefault();
+        nextSlide();
+        break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault();
+        prevSlide();
+        break;
+      case 'c':
+      case 'C':
+        openChapters();
+        break;
+      case 'k':
+      case 'K':
+        openKoboNotes();
+        break;
+      case 'a':
+      case 'A':
+        toggleAnnotateMode();
+        break;
+      case 'h':
+      case 'H':
+        toggleInfoCard();
+        break;
+      case 'g':
+      case 'G':
+        openGrid();
+        break;
+      case 'f':
+      case 'F':
+        toggleFull();
+        break;
+      case 'v':
+      case 'V':
+        if (getSlides()[idx].videos && getSlides()[idx].videos.length) setMediaMode('video');
+        break;
+      case 'p':
+      case 'P':
+        if (getSlides()[idx].photos) setMediaMode('photos');
+        break;
+      case 'd':
+      case 'D':
+        if (getSlides()[idx].svg) setMediaMode('diagram');
+        break;
+    }
+  });
+
+  let touchX = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (annotateOn) return;
+    touchX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    const anyModal = Array.from(document.querySelectorAll('.modal-backdrop')).some(m => m.classList.contains('is-open'));
+    if (annotateOn || anyModal) return;
+    const dx = e.changedTouches[0].screenX - touchX;
+    if (Math.abs(dx) > 55) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', resizeAnnotationCanvas);
+  window.addEventListener('DOMContentLoaded', () => {
+    resizeAnnotationCanvas();
+    // Support deep links like ?chapter=c9-sci-12; otherwise boot cleanly into StudyAxiom Home Portal
+    const params = new URLSearchParams(window.location.search);
+    const chParam = params.get('chapter');
+    if (chParam) {
+      const found = CHAPTER_LIBRARY.findIndex(c => c.id === chParam);
+      if (found >= 0) {
+        launchChapter(found, false);
+        return;
+      }
+    }
+    renderHomePortal();
+  });
+</script>
+</body>
+</html>
