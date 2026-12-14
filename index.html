@@ -940,7 +940,6 @@
     <button type="button" class="swatch" style="background:#38bdf8;" onclick="setPenColor('#38bdf8', this)" aria-label="Cyan pen"></button>
     <button type="button" class="swatch" style="background:#4ade80;" onclick="setPenColor('#4ade80', this)" aria-label="Green pen"></button>
     <button type="button" class="swatch" style="background:#fb7185;" onclick="setPenColor('#fb7185', this)" aria-label="Coral red pen"></button>
-    <button type="button" class="btn is-active" id="btn-palm-reject" onclick="togglePalmRejection()" title="Ignore palm & finger touches while writing with Apple Pencil">Palm Reject: ON</button>
     <button type="button" class="btn" onclick="clearAnnotations()">Clear Ink</button>
     <button type="button" class="btn is-active" onclick="toggleAnnotateMode()">Done (A)</button>
   </div>
@@ -1744,29 +1743,37 @@
   let activePhotoIdx = 0;
   let activeVideoIdx = 0;
   let annotateOn = false;
-  let palmRejectOn = true;
-  let activePenPointerId = null;
   let penColor = '#facc15';
   let libraryFilter = 'all';
   const slideDrawings = {};
   const quizPicked = {};
 
-  function getActiveChapter() {
-    return CHAPTER_LIBRARY[activeChapterIdx] || CHAPTER_LIBRARY[0];
+  function goHome() {
+    if (!isHomeView) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
+    isHomeView = true;
+    if (annotateOn) toggleAnnotateMode();
+    document.getElementById('app-shell').classList.add('is-home-mode');
+    document.getElementById('home-portal').classList.add('is-active');
+    document.getElementById('active-ch-badge').textContent = 'CLASSROOM PORTAL';
+    document.getElementById('crumb-text').textContent = 'www.studyaxiom.in · Class 9 & 10 Maths & Science';
+    renderHomePortal();
   }
 
-  function getSlides() {
-    return getActiveChapter().slides || [];
-  }
-
-  function getSubjectLabel(subj) {
-    const map = {
-      'c9-sci': 'Class 9 Science',
-      'c9-math': 'Class 9 Maths',
-      'c10-sci': 'Class 10 Science',
-      'c10-math': 'Class 10 Maths'
-    };
-    return map[subj] || 'Syllabus';
+  function launchChapter(ci, openNotesDirectly = false) {
+    activeChapterIdx = ci;
+    idx = 0;
+    mediaMode = 'photos';
+    activePhotoIdx = 0;
+    activeVideoIdx = 0;
+    isHomeView = false;
+    document.getElementById('app-shell').classList.remove('is-home-mode');
+    document.getElementById('home-portal').classList.remove('is-active');
+    render();
+    if (openNotesDirectly) {
+      openKoboNotes();
+    }
   }
 
   function filterHomeLibrary(subj, btn) {
@@ -1777,80 +1784,43 @@
   }
 
   function renderHomePortal() {
-    isHomeView = true;
-    if (annotateOn) toggleAnnotateMode();
-    document.getElementById('app-shell').classList.add('is-home-mode');
-    const portal = document.getElementById('home-portal');
-    if (portal) portal.classList.add('is-active');
-
-    document.getElementById('active-ch-badge').textContent = 'CLASSROOM PORTAL';
-    document.getElementById('crumb-text').textContent = 'www.studyaxiom.in · Class 9 & 10 Maths & Science';
-
-    const list = CHAPTER_LIBRARY.filter(ch => libraryFilter === 'all' || ch.subject === libraryFilter);
+    const container = document.getElementById('home-chapter-cards');
     const countTag = document.getElementById('portal-count-tag');
+    if (!container) return;
+    const filtered = CHAPTER_LIBRARY.map((c, ci) => ({ c, ci })).filter(
+      ({ c }) => libraryFilter === 'all' || c.subject === libraryFilter
+    );
     if (countTag) {
-      countTag.textContent = `${list.length} ${list.length === 1 ? 'CHAPTER' : 'CHAPTERS'} READY`;
+      countTag.textContent = `${filtered.length} CHAPTER${filtered.length === 1 ? '' : 'S'} READY`;
     }
-
-    const cardsEl = document.getElementById('home-chapter-cards');
-    if (!cardsEl) return;
-
-    if (!list.length) {
-      cardsEl.innerHTML = `<div class="chapter-card" style="grid-column:1/-1;">
-        <div>
-          <span class="chapter-card-badge">${getSubjectLabel(libraryFilter)}</span>
-          <h2 class="chapter-card-title">No chapters loaded yet for this filter</h2>
-          <p class="chapter-card-desc">Click <strong>+ Add / Export Chapter (.js / JSON)</strong> above to add a chapter module for this subject.</p>
-        </div>
-      </div>`;
-      return;
-    }
-
-    cardsEl.innerHTML = list.map(ch => {
-      const realIdx = CHAPTER_LIBRARY.findIndex(item => item.id === ch.id);
-      const slideCount = (ch.slides || []).length;
-      const sourceLabel = ch._fromGitHub ? 'GITHUB MODULE' : 'BUILT-IN';
-      return `<div class="chapter-card">
+    container.innerHTML = filtered.map(({ c, ci }) => `
+      <article class="chapter-card">
         <div>
           <div class="chapter-card-top">
-            <span class="chapter-card-badge">${ch.badge || getSubjectLabel(ch.subject)}</span>
-            <span class="chapter-card-source">${slideCount} SLIDES · ${sourceLabel}</span>
+            <span class="chapter-card-badge">${c.badge}</span>
+            <span class="chapter-card-source">${c.slides.length} SLIDES · ${c._fromGitHub ? 'GITHUB MODULE' : 'BUILT-IN'}</span>
           </div>
-          <h2 class="chapter-card-title">${ch.title}</h2>
-          <p class="chapter-card-desc">${ch.subtitle || ''}</p>
+          <h2 class="chapter-card-title">${c.title}</h2>
+          <p class="chapter-card-desc">${c.subtitle}</p>
         </div>
         <div class="chapter-card-actions">
-          <button type="button" class="btn is-primary" onclick="launchChapter(${realIdx}, true)">▶ Present Slides</button>
-          <button type="button" class="btn" onclick="openKoboNotesForChapter(${realIdx})">Kobo Notes</button>
+          <button type="button" class="btn is-primary" style="flex:1;" onclick="launchChapter(${ci}, false)">
+            ▶ Present Slides
+          </button>
+          <button type="button" class="btn" onclick="launchChapter(${ci}, true)" title="Open Kobo Teacher Notes">
+            Kobo Notes
+          </button>
         </div>
-      </div>`;
-    }).join('');
+      </article>
+    `).join('');
   }
 
-  function goHome() {
-    if (!isHomeView) {
-      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
-    }
-    renderHomePortal();
+  function getActiveChapter() {
+    return CHAPTER_LIBRARY[activeChapterIdx] || CHAPTER_LIBRARY[0];
   }
 
-  function launchChapter(chIdx, resetIdx = true) {
-    activeChapterIdx = Math.max(0, Math.min(CHAPTER_LIBRARY.length - 1, chIdx));
-    if (resetIdx) {
-      idx = 0;
-      mediaMode = 'photos';
-      activePhotoIdx = 0;
-      activeVideoIdx = 0;
-    }
-    isHomeView = false;
-    closeAllModals();
-    document.getElementById('app-shell').classList.remove('is-home-mode');
-    const portal = document.getElementById('home-portal');
-    if (portal) portal.classList.remove('is-active');
-
-    const ch = getActiveChapter();
-    document.getElementById('active-ch-badge').textContent = ch.badge || 'CHAPTER';
-    render();
+  function getSlides() {
+    return getActiveChapter().slides;
   }
 
   function buildSvg(type) {
@@ -2020,18 +1990,20 @@
   };
 
   function render() {
+    const ch = getActiveChapter();
     const slides = getSlides();
-    if (!slides.length) return;
-    const s = slides[idx] || slides[0];
+    const s = slides[idx];
+
+    document.getElementById('active-ch-badge').textContent = ch.badge;
     document.getElementById('crumb-text').textContent = s.title;
-    document.getElementById('kicker').textContent = s.kicker || '';
+    document.getElementById('kicker').textContent = s.kicker;
     const h1 = document.getElementById('slide-title');
     h1.textContent = s.title;
     h1.classList.toggle('is-hero', Boolean(s.hero));
     document.getElementById('banner-title').textContent = s.title;
-    document.getElementById('slide-sub').textContent = s.sub || '';
+    document.getElementById('slide-sub').textContent = s.sub;
 
-    document.getElementById('points-list').innerHTML = (s.points || [])
+    document.getElementById('points-list').innerHTML = s.points
       .map(p => `<li class="point-item"><span class="point-bullet"></span><span>${p}</span></li>`)
       .join('');
 
@@ -2040,16 +2012,12 @@
       const ths = s.table.headers.map(h => `<th>${h}</th>`).join('');
       const trs = s.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
       tableHost.innerHTML = `<table class="tv-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
-    } else if (Array.isArray(s.mathSteps) && s.mathSteps.length) {
-      tableHost.innerHTML = `<div class="math-board">${s.mathSteps.map(st =>
-        `<div class="math-step"><div class="math-step-lbl">${st.label || 'STEP'}</div><div class="math-step-eq">${st.eq || ''}</div></div>`
-      ).join('')}</div>`;
     } else {
       tableHost.innerHTML = '';
     }
 
-    document.getElementById('callout-lbl').textContent = s.calloutLbl || 'KEY IDEA';
-    document.getElementById('callout-txt').textContent = s.callout || '';
+    document.getElementById('callout-lbl').textContent = s.calloutLbl;
+    document.getElementById('callout-txt').textContent = s.callout;
 
     const svgHost = document.getElementById('svg-host');
     const photoStage = document.getElementById('photo-stage');
@@ -2071,7 +2039,21 @@
     }
     videoFrame.innerHTML = '';
 
-    if (s.quiz) {
+    if (s.mathSteps) {
+      photoStage.classList.remove('is-shown');
+      videoStage.classList.remove('is-shown');
+      btnVideo.style.display = 'none';
+      btnPhotos.style.display = 'none';
+      btnDiagram.style.display = 'none';
+      statusTag.textContent = 'STEP-BY-STEP BOARD DERIVATION';
+      svgHost.style.display = 'flex';
+      svgHost.innerHTML = `<div class="math-board">${s.mathSteps.map(st => `
+        <div class="math-step">
+          <div class="math-step-lbl">${st.label}</div>
+          <div class="math-step-eq">${st.eq}</div>
+        </div>
+      `).join('')}</div>`;
+    } else if (s.quiz) {
       photoStage.classList.remove('is-shown');
       videoStage.classList.remove('is-shown');
       btnVideo.style.display = 'none';
@@ -2079,14 +2061,15 @@
       btnDiagram.style.display = 'none';
       statusTag.textContent = 'CONSERVATION & EXAM QUICK CHECK';
       const qHtml = s.quiz.map((qItem, qi) => {
-        const picked = quizPicked[`${getActiveChapter().id}-${qi}`];
+        const key = `${ch.id}-${idx}-${qi}`;
+        const picked = quizPicked[key];
         const opts = qItem.opts.map((opt, oi) => {
           let cls = 'quiz-btn';
           if (picked !== undefined) {
             if (oi === qItem.ans) cls += ' ok';
             else if (oi === picked) cls += ' no';
           }
-          return `<button type="button" class="${cls}" onclick="pickQuiz(${qi},${oi})">${opt}</button>`;
+          return `<button type="button" class="${cls}" onclick="pickQuiz('${key}',${oi})">${opt}</button>`;
         }).join('');
         return `<div class="quiz-card"><p class="quiz-q">${qItem.q}</p><div class="quiz-opts">${opts}</div></div>`;
       }).join('');
@@ -2127,7 +2110,7 @@
         const showVideoFallback = () => {
           videoFrame.innerHTML = `<div style="text-align:center;padding:2rem;max-width:560px;">
             <p style="font-size:1.5rem;font-weight:800;color:#facc15;margin-bottom:0.75rem;">Video Stream Blocked in Preview Frame</p>
-            <p style="font-size:1.15rem;color:#cbd5e1;margin-bottom:1.25rem;">Open this file directly in Safari/Brave on your iPad Pro, or open the Wikimedia video page directly:</p>
+            <p style="font-size:1.15rem;color:#cbd5e1;margin-bottom:1.25rem;">Open this page in Safari/Chrome on your iPad Pro, or open the Wikimedia video page directly:</p>
             <a href="${WIKI_PAGE(vObj.file)}" target="_blank" rel="noopener" class="btn is-primary" style="text-decoration:none;">Open Video on Wikimedia Commons ↗</a>
           </div>`;
           statusTag.textContent = 'EXTERNAL LINK READY';
@@ -2172,6 +2155,7 @@
             videoFrame.appendChild(vidEl);
             vidEl.play().catch(() => {});
           });
+
         videoStage.classList.add('is-shown');
       } else if (mediaMode === 'diagram' && s.svg) {
         photoStage.classList.remove('is-shown');
@@ -2200,7 +2184,7 @@
       btnVideo.style.display = 'none';
       btnPhotos.style.display = 'none';
       btnDiagram.style.display = 'none';
-      statusTag.textContent = Array.isArray(s.mathSteps) ? 'MATHEMATICS DERIVATION' : 'TEXTBOOK CONCEPT DIAGRAM';
+      statusTag.textContent = 'TEXTBOOK CONCEPT DIAGRAM';
       svgHost.style.display = 'flex';
       svgHost.innerHTML = buildSvg(s.svg);
     }
@@ -2211,7 +2195,7 @@
     document.getElementById('btn-prev').disabled = idx === 0;
     document.getElementById('btn-next').disabled = idx === slides.length - 1;
 
-    restoreAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    restoreAnnotationsForSlide(`${ch.id}-${idx}`);
   }
 
   function nextSlide() {
@@ -2267,8 +2251,8 @@
     render();
   }
 
-  function pickQuiz(qi, oi) {
-    quizPicked[`${getActiveChapter().id}-${qi}`] = oi;
+  function pickQuiz(key, oi) {
+    quizPicked[key] = oi;
     render();
   }
 
@@ -2280,35 +2264,40 @@
     }
   }
 
-  function closeAllModals() {
-    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('is-open'));
+  // --- CHAPTER LIBRARY & IMPORT ---
+  function openChapters() {
+    closeAllModals();
+    renderChapterCards();
+    document.getElementById('chapters-modal').classList.add('is-open');
   }
 
   function filterLibrary(subj, btn) {
     libraryFilter = subj;
     document.querySelectorAll('#subject-filters .btn').forEach(b => b.classList.remove('is-active'));
     if (btn) btn.classList.add('is-active');
-    renderChaptersModalBody();
+    renderChapterCards();
   }
 
-  function renderChaptersModalBody() {
+  function renderChapterCards() {
     const body = document.getElementById('chapters-body');
-    const items = CHAPTER_LIBRARY.filter(ch => libraryFilter === 'all' || ch.subject === libraryFilter);
-    body.innerHTML = items.map(ch => {
-      const realIdx = CHAPTER_LIBRARY.findIndex(item => item.id === ch.id);
-      const isCur = realIdx === activeChapterIdx && !isHomeView;
-      return `<button type="button" class="grid-item ${isCur ? 'is-cur' : ''}" onclick="launchChapter(${realIdx}, true)">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:#38bdf8;font-weight:700;">${ch.badge || getSubjectLabel(ch.subject)}</div>
-        <div style="font-size:1.15rem;font-weight:800;margin:0.25rem 0;">${ch.title}</div>
-        <div style="font-size:0.85rem;color:#cbd5e1;">${(ch.slides || []).length} Slides</div>
-      </button>`;
-    }).join('');
+    const filtered = CHAPTER_LIBRARY.map((c, ci) => ({ c, ci })).filter(
+      ({ c }) => libraryFilter === 'all' || c.subject === libraryFilter
+    );
+    body.innerHTML = filtered.map(({ c, ci }) => `
+      <button type="button" class="grid-item ${ci === activeChapterIdx ? 'is-cur' : ''}" onclick="switchChapter(${ci})">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#38bdf8;font-weight:700;">${c.badge} · ${c.slides.length} SLIDES</div>
+        <div style="font-size:1.2rem;font-weight:800;margin:0.3rem 0;">${c.title}</div>
+        <div style="font-size:0.88rem;color:#cbd5e1;">${c.subtitle}</div>
+      </button>
+    `).join('');
   }
 
-  function openChapters() {
+  function switchChapter(ci) {
+    if (!isHomeView) {
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
     closeAllModals();
-    renderChaptersModalBody();
-    document.getElementById('chapters-modal').classList.add('is-open');
+    launchChapter(ci, false);
   }
 
   function openImportModal() {
@@ -2316,125 +2305,109 @@
     document.getElementById('import-modal').classList.add('is-open');
   }
 
-  function triggerFileDownload(filename, content, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  function parseChapterTextarea() {
+    const raw = document.getElementById('import-json-text').value.trim();
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed.title || !Array.isArray(parsed.slides) || !parsed.slides.length) {
+      return null;
+    }
+    parsed.id = parsed.id || `custom-${Date.now()}`;
+    parsed.subject = parsed.subject || 'c9-sci';
+    parsed.badge = parsed.badge || 'CUSTOM CHAPTER';
+    parsed.subtitle = parsed.subtitle || `${parsed.slides.length} Slides`;
+    return parsed;
   }
 
   function downloadChapterAsGitHubJs() {
-    const raw = document.getElementById('import-json-text').value.trim();
     try {
-      const parsed = JSON.parse(raw || '{}');
-      const safeId = (parsed.id || 'new-chapter').replace(/[^a-zA-Z0-9_-]/g, '-');
+      const parsed = parseChapterTextarea();
+      if (!parsed) return;
       const jsContent = `window.STUDYAXIOM_CHAPTERS = window.STUDYAXIOM_CHAPTERS || [];\nwindow.STUDYAXIOM_CHAPTERS.push(${JSON.stringify(parsed, null, 2)});\n`;
-      triggerFileDownload(`${safeId}.js`, jsContent, 'application/javascript');
-    } catch (e) {
-      const textarea = document.getElementById('import-json-text');
-      textarea.style.borderColor = '#fb7185';
-    }
-  }
-
-  function importChapterFromTextarea() {
-    const raw = document.getElementById('import-json-text').value.trim();
-    const textarea = document.getElementById('import-json-text');
-    try {
-      const parsed = JSON.parse(raw);
-      if (!parsed || !parsed.id || !Array.isArray(parsed.slides) || !parsed.slides.length) {
-        textarea.style.borderColor = '#fb7185';
-        return;
-      }
-      textarea.style.borderColor = '#4ade80';
-      const existingIdx = CHAPTER_LIBRARY.findIndex(c => c.id === parsed.id);
-      if (existingIdx >= 0) {
-        CHAPTER_LIBRARY[existingIdx] = parsed;
-      } else {
-        CHAPTER_LIBRARY.push(parsed);
-      }
-
-      const customOnly = CHAPTER_LIBRARY.filter(c => c.id !== 'c9-sci-12' && !c._fromGitHub);
-      try { localStorage.setItem(CUSTOM_CH_KEY, JSON.stringify(customOnly)); } catch (e) {}
-
-      const targetIdx = CHAPTER_LIBRARY.findIndex(c => c.id === parsed.id);
-      if (isHomeView) renderHomePortal();
-      launchChapter(targetIdx, true);
-    } catch (e) {
-      textarea.style.borderColor = '#fb7185';
-    }
+      const blob = new Blob([jsContent], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${parsed.id}.js`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    } catch (e) {}
   }
 
   function exportFullBackup() {
-    const customOnly = CHAPTER_LIBRARY.filter(c => c.id !== 'c9-sci-12');
-    const payload = {
-      exportedAt: new Date().toISOString(),
-      chapters: customOnly
-    };
-    triggerFileDownload('studyaxiom-chapters-backup.json', JSON.stringify(payload, null, 2), 'application/json');
+    const blob = new Blob([JSON.stringify(CHAPTER_LIBRARY, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `studyaxiom-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
 
+  function importChapterFromTextarea() {
+    try {
+      const parsed = parseChapterTextarea();
+      if (!parsed) return;
+      const existingIdx = CHAPTER_LIBRARY.findIndex(c => c.id === parsed.id);
+      if (existingIdx >= 0) {
+        CHAPTER_LIBRARY[existingIdx] = parsed;
+        switchChapter(existingIdx);
+      } else {
+        CHAPTER_LIBRARY.push(parsed);
+        const existing = JSON.parse(localStorage.getItem(CUSTOM_CH_KEY) || '[]');
+        existing.push(parsed);
+        localStorage.setItem(CUSTOM_CH_KEY, JSON.stringify(existing));
+        switchChapter(CHAPTER_LIBRARY.length - 1);
+      }
+    } catch (e) {}
+  }
+
+  // --- SLIDE OVERVIEW GRID ---
   function openGrid() {
-    const slides = getSlides();
     closeAllModals();
-    const modal = document.getElementById('grid-modal');
-    document.getElementById('grid-modal-title').textContent = `${getActiveChapter().title} — Jump to Any Slide`;
+    const ch = getActiveChapter();
+    document.getElementById('grid-modal-title').textContent = `${ch.badge}: ${ch.title} (${ch.slides.length} Slides)`;
     const body = document.getElementById('grid-body');
-    body.innerHTML = slides.map((s, i) => `
+    body.innerHTML = ch.slides.map((s, i) => `
       <button type="button" class="grid-item ${i === idx ? 'is-cur' : ''}" onclick="goTo(${i})">
         <div style="font-family:'JetBrains Mono',monospace;font-size:0.9rem;color:#38bdf8;font-weight:700;">SLIDE ${String(i + 1).padStart(2, '0')}</div>
         <div style="font-size:1.15rem;font-weight:800;margin:0.25rem 0;">${s.title}</div>
-        <div style="font-size:0.85rem;color:#cbd5e1;">${s.kicker || ''}</div>
+        <div style="font-size:0.85rem;color:#cbd5e1;">${s.kicker}</div>
       </button>
     `).join('');
-    modal.classList.add('is-open');
+    document.getElementById('grid-modal').classList.add('is-open');
   }
 
-  function openKoboNotesForChapter(chIdx) {
-    activeChapterIdx = Math.max(0, Math.min(CHAPTER_LIBRARY.length - 1, chIdx));
-    openKoboNotes();
-  }
-
+  // --- AUTO-GENERATED MONOCHROME KOBO TEACHER NOTES ---
   function openKoboNotes() {
     closeAllModals();
     const ch = getActiveChapter();
-    const slides = ch.slides || [];
     const sheet = document.getElementById('kobo-sheet');
-    const blocks = slides.map((s, i) => {
-      const pts = (s.points || []).map(p => `<li>${p}</li>`).join('');
-      const sayLine = s.say ? `<div class="kobo-say"><strong>Say to Class:</strong> "${s.say}"</div>` : '';
-      const calloutLine = s.callout ? `<p><strong>${s.calloutLbl || 'Key Point'}:</strong> ${s.callout}</p>` : '';
-      return `<div class="kobo-card">
-        <div style="font-family:Arial,sans-serif;font-size:0.85rem;font-weight:800;text-transform:uppercase;border-bottom:1px solid #000;padding-bottom:0.2rem;margin-bottom:0.4rem;">
-          Slide ${String(i + 1).padStart(2, '0')} · ${s.kicker || ch.badge || ''}
+    const cardsHtml = ch.slides.map((s, i) => `
+      <div class="kobo-card">
+        <div style="font-family:Arial,sans-serif;font-size:0.82rem;font-weight:800;text-transform:uppercase;border-bottom:1px solid #000;padding-bottom:0.2rem;margin-bottom:0.4rem;">
+          Slide ${String(i + 1).padStart(2, '0')} · ${s.kicker}
         </div>
-        <h3>${s.title}</h3>
-        ${s.sub ? `<p><em>${s.sub}</em></p>` : ''}
-        ${pts ? `<ul>${pts}</ul>` : ''}
-        ${sayLine}
-        ${calloutLine}
-      </div>`;
-    }).join('');
+        <h3 style="border:0;margin:0 0 0.35rem 0;">${s.title}</h3>
+        ${s.say ? `<div class="kobo-say"><strong>Say to Class:</strong> "${s.say}"</div>` : ''}
+        <ul style="margin:0.4rem 0 0.4rem 1.2rem;padding:0;">
+          ${s.points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        <p style="margin:0.35rem 0 0 0;font-family:Arial,sans-serif;font-size:0.92rem;"><strong>${s.calloutLbl}:</strong> ${s.callout}</p>
+      </div>
+    `).join('');
 
     sheet.innerHTML = `
-      <div style="border-top:4px solid #000;border-bottom:4px solid #000;padding:0.8rem 0;margin-bottom:1.25rem;">
-        <div style="font-family:Arial,sans-serif;font-size:0.82rem;font-weight:800;text-transform:uppercase;">StudyAxiom · Monochrome Kobo Teacher's Notes</div>
-        <h2 style="border:none;margin:0.25rem 0;">${ch.title}</h2>
-        <p style="margin:0;">${ch.subtitle || ''}</p>
+      <div style="border-top:4px solid #000;border-bottom:4px solid #000;padding:0.75rem 0;margin-bottom:1.25rem;">
+        <div style="font-family:Arial,sans-serif;font-size:0.85rem;font-weight:800;text-transform:uppercase;">StudyAxiom Kobo E-Reader Teacher's Guide</div>
+        <h2 style="border:0;margin:0.2rem 0;font-size:1.65rem;">${ch.badge} — ${ch.title}</h2>
+        <p style="margin:0;">${ch.subtitle}</p>
       </div>
-      ${blocks}
+      ${cardsHtml}
     `;
     document.getElementById('kobo-modal').classList.add('is-open');
   }
 
-  function setPenColor(hex, btn) {
-    penColor = hex;
-    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('is-selected'));
-    if (btn) btn.classList.add('is-selected');
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('is-open'));
   }
 
   // --- APPLE PENCIL / TOUCH ANNOTATION ENGINE ---
@@ -2463,19 +2436,10 @@
     document.getElementById('annotate-lbl').textContent = annotateOn ? 'Drawing ON' : 'Annotate';
   }
 
-  function togglePalmRejection() {
-    palmRejectOn = !palmRejectOn;
-    const btn = document.getElementById('btn-palm-reject');
-    if (btn) {
-      btn.textContent = palmRejectOn ? 'Palm Reject: ON' : 'Palm Reject: OFF';
-      btn.classList.toggle('is-active', palmRejectOn);
-    }
-  }
-
-  function isAllowedInkPointer(e) {
-    if (!palmRejectOn) return true;
-    // Allow Apple Pencil ('pen') or desktop mouse ('mouse'), reject palm/finger ('touch')
-    return e.pointerType === 'pen' || e.pointerType === 'mouse';
+  function setPenColor(hex, btn) {
+    penColor = hex;
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('is-selected'));
+    if (btn) btn.classList.add('is-selected');
   }
 
   function clearAnnotations() {
@@ -2496,24 +2460,9 @@
     }
   }
 
-  // Prevent Safari iPadOS touch gestures/scrolling when resting palm on canvas
-  annCanvas.addEventListener('touchstart', (e) => {
-    if (annotateOn) e.preventDefault();
-  }, { passive: false });
-
-  annCanvas.addEventListener('touchmove', (e) => {
-    if (annotateOn) e.preventDefault();
-  }, { passive: false });
-
   annCanvas.addEventListener('pointerdown', (e) => {
     if (!annotateOn) return;
-    if (!isAllowedInkPointer(e)) return;
-    e.preventDefault();
     drawing = true;
-    activePenPointerId = e.pointerId;
-    if (annCanvas.setPointerCapture) {
-      try { annCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-    }
     annCtx.strokeStyle = penColor;
     annCtx.lineWidth = e.pointerType === 'pen' ? Math.max(3, (e.pressure || 0.5) * 9) : 5;
     annCtx.beginPath();
@@ -2522,24 +2471,17 @@
 
   annCanvas.addEventListener('pointermove', (e) => {
     if (!drawing || !annotateOn) return;
-    if (activePenPointerId !== null && e.pointerId !== activePenPointerId) return;
-    if (!isAllowedInkPointer(e)) return;
-    e.preventDefault();
     annCtx.lineWidth = e.pointerType === 'pen' ? Math.max(3, (e.pressure || 0.5) * 9) : 5;
     annCtx.lineTo(e.clientX, e.clientY);
     annCtx.stroke();
   });
 
-  function finishStroke(e) {
-    if (!drawing) return;
-    if (e && activePenPointerId !== null && e.pointerId !== undefined && e.pointerId !== activePenPointerId) return;
-    drawing = false;
-    activePenPointerId = null;
-    saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
-  }
-
-  window.addEventListener('pointerup', finishStroke);
-  window.addEventListener('pointercancel', finishStroke);
+  window.addEventListener('pointerup', () => {
+    if (drawing) {
+      drawing = false;
+      saveAnnotationsForSlide(`${getActiveChapter().id}-${idx}`);
+    }
+  });
 
   // Keyboard & iPad Touch Swipe Navigation
   document.addEventListener('keydown', (e) => {
