@@ -2592,5 +2592,118 @@
 
   <!-- Chapter Modules (add future chapters right below this line) -->
   <script src="chapters/c9-sci-13.js"></script>
+<!-- ... existing code ... -->
+<!-- Paste this right before the closing </body> tag in index.html -->
+<style>
+  /* Make slide images clearly interactive */
+  .media-card img,
+  .photo-card img,
+  .slide-media img,
+  [data-slide-media] img {
+    cursor: zoom-in;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .media-card img:hover,
+  .photo-card img:hover,
+  .slide-media img:hover,
+  [data-slide-media] img:hover {
+    transform: scale(1.015);
+  }
+
+  /* Fullscreen 4K TV & iPad Pro Lightbox Overlay */
+  #sa-img-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 10, 20, 0.94);
+    backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  #sa-img-lightbox.open {
+    display: flex;
+  }
+  #sa-img-lightbox img {
+    max-width: 94vw;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0b1220;
+  }
+  #sa-img-lightbox-caption {
+    margin-top: 14px;
+    color: #f8fafc;
+    font-size: clamp(16px, 1.5vw, 24px);
+    font-weight: 600;
+    text-align: center;
+    max-width: 90vw;
+  }
+  #sa-img-lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #sa-img-lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+</style>
+
+<div id="sa-img-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged slide image">
+  <button id="sa-img-lightbox-close" type="button">✕ Close (Esc)</button>
+  <img id="sa-img-lightbox-img" src="" alt="" />
+  <div id="sa-img-lightbox-caption"></div>
+</div>
+
+<script>
+  (function () {
+    const box = document.getElementById('sa-img-lightbox');
+    const boxImg = document.getElementById('sa-img-lightbox-img');
+    const boxCap = document.getElementById('sa-img-lightbox-caption');
+    const closeBtn = document.getElementById('sa-img-lightbox-close');
+
+    function closeLightbox() {
+      box.classList.remove('open');
+      boxImg.src = '';
+    }
+
+    // Event delegation: works for dynamically rendered slides in any chapter
+    document.addEventListener('click', function (e) {
+      const img = e.target.closest('img');
+      if (!img || img.id === 'sa-img-lightbox-img') return;
+
+      // Only trigger on slide content images (ignore tiny UI icons/logos)
+      if (img.naturalWidth > 120 || img.width > 120) {
+        const card = img.closest('figure, .media-card, .photo-card, div');
+        const labelEl = card ? card.querySelector('figcaption, .label, .photo-label, strong, span') : null;
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = img.alt || '';
+        boxCap.textContent = img.alt || (labelEl ? labelEl.textContent.trim() : '');
+        box.classList.add('open');
+      }
+    });
+
+    box.addEventListener('click', closeLightbox);
+    closeBtn.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
