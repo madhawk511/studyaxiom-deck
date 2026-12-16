@@ -18,7 +18,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM CONCEPT',
       callout: 'Earth functions as a single coupled system where energy flow and matter cycling connect all five spheres.',
-      say: 'Welcome to Chapter 13, Earth as a System: Energy, Matter, and Life. Instead of studying weather, oceans, and life in isolation, we view them across five interacting spheres: geosphere, hydrosphere, cryosphere, atmosphere, and biosphere. Changes in any one sphere ripple across the rest of the planet.'
+      say: 'Welcome to Chapter 13, Earth as a System: Energy, Matter, and Life. Instead of studying weather, oceans, and life in isolation, we view them across five interacting spheres: geosphere, hydrosphere, cryosphere, atmosphere, and biosphere. Changes in any one sphere ripple across the rest of the planet.',
+      photos: [
+        { src: WIKI_IMG('Ocean_of_clouds.jpg'), label: '1. Mountain & Cloud System', sci: 'Himalayas · Atmosphere & Geosphere' },
+        { src: WIKI_IMG('Climate_Change_threatens_glaciers_in_the_Himalayas.jpg'), label: '2. Himalayan Glaciers', sci: 'Cryosphere & Hydrosphere' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · ACTIVITY 13.1',
@@ -32,7 +36,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'ACTIVITY 13.1 TAKEAWAY',
       callout: 'A shift in one sphere—such as warming seas or melting ice—alters water availability, climate, and habitats.',
-      say: 'In Activity 13.1, winter snow feeds the lake in summer, which supports grazing grass for sheep. Scaling this up, warmer Arabian Sea water perturbs the southwest monsoon, while accelerated glacier and polar ice melt threatens coastal cities and ecosystems.'
+      say: 'In Activity 13.1, winter snow feeds the lake in summer, which supports grazing grass for sheep. Scaling this up, warmer Arabian Sea water perturbs the southwest monsoon, while accelerated glacier and polar ice melt threatens coastal cities and ecosystems.',
+      photos: [
+        { src: WIKI_IMG('Climate_Change_threatens_glaciers_in_the_Himalayas.jpg'), label: '1. Glacial Meltwater Source', sci: 'Himalayan Cryosphere' },
+        { src: WIKI_IMG('Ocean_of_clouds.jpg'), label: '2. Highland Cloud Cover', sci: 'Atmospheric Moisture & Terrain' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.1',
@@ -46,7 +54,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'KEY EXAM VALUES',
       callout: 'Speed of light = 3 × 10⁸ m/s; solar constant ≈ 1.4 kW/m²; surface insolation ≈ 1 kW/m² (3.6 × 10⁶ J/h per m²).',
-      say: 'Sunlight travels through vacuum as electromagnetic waves at 3 into 10 to the power 8 metres per second. About 99 percent of solar energy reaching Earth lies in ultraviolet, visible, and infrared bands, with surface insolation around 1 kilowatt per square metre—equal to 3.6 million joules per hour.'
+      say: 'Sunlight travels through vacuum as electromagnetic waves at 3 into 10 to the power 8 metres per second. About 99 percent of solar energy reaching Earth lies in ultraviolet, visible, and infrared bands, with surface insolation around 1 kilowatt per square metre—equal to 3.6 million joules per hour.',
+      photos: [
+        { src: WIKI_IMG('Solar_panels_in_the_desert.jpg'), label: '1. Solar PV Array', sci: 'Converting Solar Insolation' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · BRIDGING SCIENCE & SOCIETY',
@@ -59,7 +70,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'INDIAN SCIENCE CASE STUDY',
       callout: 'Anna Mani and S. Rangarajan built India’s first insolation atlas, establishing empirical data for solar energy.',
-      say: 'Anna Mani pioneered solar radiation measurements in India during the 1950s and published the country’s first insolation atlas with S. Rangarajan in 1982. As the Thar desert estimation shows, India’s abundant sunlight holds immense potential for clean power generation.'
+      say: 'Anna Mani pioneered solar radiation measurements in India during the 1950s and published the country’s first insolation atlas with S. Rangarajan in 1982. As the Thar desert estimation shows, India’s abundant sunlight holds immense potential for clean power generation.',
+      photos: [
+        { src: WIKI_IMG('Solar_panels_in_the_desert.jpg'), label: '1. Arid-Zone Solar Array', sci: 'High-Insolation Power Generation' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.1.1',
@@ -73,7 +87,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM DEFINITION',
       callout: 'Albedo is the fraction of solar radiation reflected by a surface; higher albedo means greater reflection and cooler surfaces.',
-      say: 'Different surfaces warm at different rates because albedo measures how much sunlight is reflected rather than absorbed. Snow has high albedo while dark surfaces and oceans absorb more heat, and concrete-heavy cities trap heat longer than vegetated rural areas, creating the urban heat island effect.'
+      say: 'Different surfaces warm at different rates because albedo measures how much sunlight is reflected rather than absorbed. Snow has high albedo while dark surfaces and oceans absorb more heat, and concrete-heavy cities trap heat longer than vegetated rural areas, creating the urban heat island effect.',
+      photos: [
+        { src: WIKI_IMG('Climate_Change_threatens_glaciers_in_the_Himalayas.jpg'), label: '1. High-Albedo Snow & Ice', sci: 'Strong Reflection in Cryosphere' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.1.2',
@@ -87,7 +104,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM REASONING',
       callout: 'Curved geometry concentrates sunlight near the equator and spreads it at high latitudes, driving global circulation.',
-      say: 'Because Earth is spherical, sunlight hits the equator more directly and spreads over a wider area near high latitudes. Combined with Earth’s axial tilt and revolution, this uneven heating creates seasons and drives global wind and ocean circulation.'
+      say: 'Because Earth is spherical, sunlight hits the equator more directly and spreads over a wider area near high latitudes. Combined with Earth’s axial tilt and revolution, this uneven heating creates seasons and drives global wind and ocean circulation.',
+      photos: [
+        { src: WIKI_IMG('HadleyCross-sec.jpg'), label: '1. Hadley Cell Cross-Section', sci: 'Latitudinal Heat & Air Circulation' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.1.3',
@@ -101,7 +121,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'KEY EXAM CONTRAST',
       callout: 'Troposphere temperature falls with altitude (weather layer), whereas stratosphere temperature rises due to UV absorption by ozone.',
-      say: 'Earth’s atmosphere is held by gravity and regulates surface warmth through the greenhouse effect while filtering harmful radiation. Weather occurs in the troposphere where temperature falls with height, whereas stratospheric ozone absorbs UV—a field advanced by K.R. Ramanathan and protected globally by the Montreal Protocol.'
+      say: 'Earth’s atmosphere is held by gravity and regulates surface warmth through the greenhouse effect while filtering harmful radiation. Weather occurs in the troposphere where temperature falls with height, whereas stratospheric ozone absorbs UV—a field advanced by K.R. Ramanathan and protected globally by the Montreal Protocol.',
+      photos: [
+        { src: WIKI_IMG('Ocean_of_clouds.jpg'), label: '1. Tropospheric Cloud Layer', sci: 'Weather in Lower Atmosphere' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.2',
@@ -115,7 +138,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM DEFINITION',
       callout: 'Wind flows from high to low pressure and curves right in the Northern Hemisphere and left in the Southern Hemisphere.',
-      say: 'Differential heating creates pressure differences that drive wind. By day, mountain slopes heat up and draw a valley breeze upslope; at night, slopes cool and send a mountain breeze down. Globally, pressure belts and Earth’s rotation curve planetary winds right in the Northern Hemisphere and left in the Southern.'
+      say: 'Differential heating creates pressure differences that drive wind. By day, mountain slopes heat up and draw a valley breeze upslope; at night, slopes cool and send a mountain breeze down. Globally, pressure belts and Earth’s rotation curve planetary winds right in the Northern Hemisphere and left in the Southern.',
+      photos: [
+        { src: WIKI_IMG('HadleyCross-sec.jpg'), label: '1. Planetary Circulation Cell', sci: 'Equatorial Rise & Sub-Tropical Sink' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.2.3',
@@ -129,7 +155,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'INDIAN CONTRIBUTION',
       callout: 'Scientists at IITM Pune use coupled climate models and ocean-atmosphere observations to improve Indian monsoon forecasts.',
-      say: 'Ocean currents move heat and nutrients across basins under the influence of winds, temperature and salinity density differences, continents, and Earth’s rotation forming gyres. At IITM Pune, researchers couple atmosphere, ocean, land, and ice data to model and forecast the Indian monsoon.'
+      say: 'Ocean currents move heat and nutrients across basins under the influence of winds, temperature and salinity density differences, continents, and Earth’s rotation forming gyres. At IITM Pune, researchers couple atmosphere, ocean, land, and ice data to model and forecast the Indian monsoon.',
+      photos: [
+        { src: WIKI_IMG('Ocean_phytoplankton_bloom_feed_by_the_Amazon_River.jpg'), label: '1. Ocean Surface & Plankton', sci: 'Nutrient Transport in Marine Waters' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.3 & 13.3.1',
@@ -143,7 +172,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM DEFINITION',
       callout: 'Biogeochemical cycles continuously exchange essential elements between abiotic reservoirs and living organisms.',
-      say: 'Biogeochemical cycles keep essential matter circulating between living organisms and the non-living environment. In the water cycle, climate change alters rainfall extremes, reduces infiltration into groundwater when intense rain causes rapid runoff, and threatens coastal cities like Mumbai and Chennai through sea-level rise.'
+      say: 'Biogeochemical cycles keep essential matter circulating between living organisms and the non-living environment. In the water cycle, climate change alters rainfall extremes, reduces infiltration into groundwater when intense rain causes rapid runoff, and threatens coastal cities like Mumbai and Chennai through sea-level rise.',
+      photos: [
+        { src: WIKI_IMG('Water_cycle.png'), label: '1. Hydrological Cycle Diagram', sci: 'Evaporation, Condensation & Runoff' },
+        { src: WIKI_IMG('Diagram_of_the_Water_Cycle.jpg'), label: '2. Water Storage & Transport', sci: 'Surface & Groundwater Flow' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.3.2',
@@ -157,7 +190,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'KEY EXAM DATA',
       callout: 'Oceans store ~71% of global carbon and regulate atmospheric CO₂, which rose from ~315 ppm to ~420 ppm (1960–2025).',
-      say: 'Carbon is the backbone of biomolecules and cycles on fast biological timescales and slow geological timescales. Although oceans hold about 71 percent of global carbon, burning fossil fuels and deforestation have pushed atmospheric carbon dioxide from around 315 ppm in 1960 to roughly 420 ppm by 2025.'
+      say: 'Carbon is the backbone of biomolecules and cycles on fast biological timescales and slow geological timescales. Although oceans hold about 71 percent of global carbon, burning fossil fuels and deforestation have pushed atmospheric carbon dioxide from around 315 ppm in 1960 to roughly 420 ppm by 2025.',
+      photos: [
+        { src: WIKI_IMG('Carbon_cycle.jpg'), label: '1. Global Carbon Cycle', sci: 'Atmosphere, Ocean, Land & Fossil Fuels' },
+        { src: WIKI_IMG('Carbon_cycle-simple_diagram.png'), label: '2. Carbon Exchange Pathways', sci: 'Photosynthesis, Respiration & Combustion' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTION 13.3.3',
@@ -171,7 +208,10 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'MICROBE CHECKLIST',
       callout: 'Nitrogen fixation (Rhizobium, Azotobacter) → Nitrification (Nitrosomonas, Nitrobacter) → Assimilation/Ammonification → Denitrification (Pseudomonas).',
-      say: 'Atmospheric nitrogen gas is unreactive, so microbes convert it into forms plants can assimilate. Rhizobium and Azotobacter fix nitrogen, Nitrosomonas and Nitrobacter carry out nitrification, decomposers perform ammonification, and Pseudomonas completes denitrification, alongside industrial Haber–Bosch ammonia synthesis.'
+      say: 'Atmospheric nitrogen gas is unreactive, so microbes convert it into forms plants can assimilate. Rhizobium and Azotobacter fix nitrogen, Nitrosomonas and Nitrobacter carry out nitrification, decomposers perform ammonification, and Pseudomonas completes denitrification, alongside industrial Haber–Bosch ammonia synthesis.',
+      photos: [
+        { src: WIKI_IMG('The_Nitrogen_Cycle.jpg'), label: '1. Nitrogen Cycle Processes', sci: 'Fixation, Nitrification & Denitrification' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · SECTIONS 13.3.4 & 13.4',
@@ -185,7 +225,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM TAKEAWAY',
       callout: 'Stratospheric ozone protects life from UV, whereas ground-level ozone in smog harms health; fertilizer runoff causes eutrophication.',
-      say: 'Photosynthesis replenishes atmospheric oxygen consumed by respiration, combustion, and mineral oxidation. Human impacts like fertilizer-driven eutrophication, deforestation, and urban smog disturb these cycles, making renewable energy, conservation, and Mission LiFE essential.'
+      say: 'Photosynthesis replenishes atmospheric oxygen consumed by respiration, combustion, and mineral oxidation. Human impacts like fertilizer-driven eutrophication, deforestation, and urban smog disturb these cycles, making renewable energy, conservation, and Mission LiFE essential.',
+      photos: [
+        { src: WIKI_IMG('Algal_blooming.jpg'), label: '1. Eutrophication Algal Bloom', sci: 'Excess Nutrients in Water Bodies' },
+        { src: WIKI_IMG('Eutrophication.jpg'), label: '2. Eutrophication Mechanism', sci: 'Nutrient Runoff & Oxygen Depletion' }
+      ]
     },
     {
       kicker: 'NCERT CLASS 9 SCIENCE · CHAPTER 13 · QUICK CHECK',
@@ -198,7 +242,11 @@ window.STUDYAXIOM_CHAPTERS.push({
       ],
       calloutLbl: 'EXAM REVISION TIP',
       callout: 'Always link cause to mechanism—state both the sphere/process involved and its effect on organisms or climate.',
-      say: 'Let us wrap up Chapter 13 with a quick three-question check covering Earth’s warming mechanism, nitrogen cycling microbes, and eutrophication. Take a moment to pick each answer and explain why it fits.'
+      say: 'Let us wrap up Chapter 13 with a quick three-question check covering Earth’s warming mechanism, nitrogen cycling microbes, and eutrophication. Take a moment to pick each answer and explain why it fits.',
+      photos: [
+        { src: WIKI_IMG('Water_cycle.png'), label: '1. Water Cycle Recap', sci: 'Hydrological Linkages' },
+        { src: WIKI_IMG('Carbon_cycle.jpg'), label: '2. Carbon Cycle Recap', sci: 'Fast & Slow Carbon Flows' }
+      ]
     }
   ],
   quiz: [
