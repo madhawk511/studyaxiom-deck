@@ -2566,21 +2566,31 @@
   }, { passive: true });
 
   window.addEventListener('resize', resizeAnnotationCanvas);
-  window.addEventListener('DOMContentLoaded', () => {
-    resizeAnnotationCanvas();
-    // Support deep links like ?chapter=c9-sci-12; otherwise boot cleanly into StudyAxiom Home Portal
-    const params = new URLSearchParams(window.location.search);
-    const chParam = params.get('chapter');
-    if (chParam) {
-      const found = CHAPTER_LIBRARY.findIndex(c => c.id === chParam);
-      if (found >= 0) {
-        launchChapter(found, false);
-        return;
+ window.addEventListener('DOMContentLoaded', () => {
+      // Auto-register any external chapter files loaded from chapters/*.js
+      if (Array.isArray(window.STUDYAXIOM_CHAPTERS)) {
+        window.STUDYAXIOM_CHAPTERS.forEach(ch => {
+          if (!CHAPTER_LIBRARY.some(existing => existing.id === ch.id)) {
+            CHAPTER_LIBRARY.push(ch);
+          }
+        });
       }
-    }
-    renderHomePortal();
-  });
-</script>
+      resizeAnnotationCanvas();
+      // Support deep links like ?chapter=c9-sci-12; otherwise boot cleanly into StudyAxiom Home Portal
+      const params = new URLSearchParams(window.location.search);
+      const chParam = params.get('chapter');
+      if (chParam) {
+        const found = CHAPTER_LIBRARY.findIndex(c => c.id === chParam);
+        if (found >= 0) {
+          launchChapter(found, false);
+          return;
+        }
+      }
+      renderHomePortal();
+    });
+  </script>
+
+  <!-- Chapter Modules (add future chapters right below this line) -->
   <script src="chapters/c9-sci-13.js"></script>
 </body>
 </html>
