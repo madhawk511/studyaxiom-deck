@@ -150,8 +150,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Uneven heating between equator and poles is the primary engine behind global winds and ocean currents.',
       say: 'Ek simple torch ko wall par seedha chamkao aur phir tirchha—seedhi beam chhote area mein zyada bright aur garam hoti hai, jabki tirchhi beam bade area mein fail jati hai. Earth ke spherical shape ki wajah se equator par Sun ki rays seedhi aur concentrated padti hain, isliye wahan saal bhar garmi rehti hai. Poles par yahi rays slant hokar bade area mein spread hoti hain, jisse wahan barf jami rehti hai. Isi uneven heating aur Earth ke axial tilt se seasons bante hain aur global winds chalti hain.',
       photos: [
-        { src: WIKI_IMG('Electromagnetic_spectrum,_NASA_illustration.jpg'), label: '1. Radiation Geometry Context', sci: 'Solar Angle & Latitude' },
-        { src: WIKI_IMG('Pangong_Tso_Lake.jpg'), label: '2. High-Latitude / Altitude Cold', sci: 'Ladakh Plateau' }
+        { src: WIKI_IMG('Oblique_rays_04_Pengo.svg'), label: '1. Solar Angle & Latitude', sci: 'Concentrated vs Spread-Out Rays' },
+        { src: WIKI_IMG('North_season.jpg'), label: '2. Earth’s Axial Tilt & Seasons', sci: 'Revolution Around the Sun' }
       ]
     },
     {
