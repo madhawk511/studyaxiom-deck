@@ -27,8 +27,8 @@ window.STUDYAXIOM_CHAPTERS.push({
         {
           label: '1. Dynamic Earth: Clouds, Atmosphere & Night Lights',
           type: 'wiki',
-          file: 'Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm',
-          src: WIKI_VID('Spinning_Earth_with_clouds,_atmosphere,_and_night_lights_(SVS5570).webm')
+          file: 'View_of_Planet_Earth_(4K).webm',
+          src: WIKI_VID('View_of_Planet_Earth_(4K).webm')
         }
       ]
     },
@@ -46,7 +46,7 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'A warmer Arabian Sea increases evaporation, causing erratic southwest monsoons with floods or droughts.',
       say: 'Ladakh ke high-altitude mountains mein khade hokar dekho toh aapko ek hi frame mein Earth ke paanchon spheres dikh jayenge—rocks yaani geosphere, snow yaani cryosphere, lake ka paani yaani hydrosphere, hawa yaani atmosphere, aur sheep aur grass yaani biosphere. Activity 13.1 humein dikhati hai ki agar winter snowfall kam ho, toh summer mein lake shrink hogi aur sheep ke liye grass kam pad jayegi. Isi tarah, Arabian Sea ka paani thoda sa bhi garam hota hai toh India ka southwest monsoon unpredictable ho jata hai.',
       photos: [
-        { src: WIKI_IMG('Pangong_Tso_lake.jpg'), label: '1. Pangong Tso, Ladakh', sci: 'Geosphere, Hydrosphere & Cryosphere' },
+        { src: WIKI_IMG('Pangong_Tso_Lake.jpg'), label: '1. Pangong Tso, Ladakh', sci: 'Geosphere, Hydrosphere & Cryosphere' },
         { src: WIKI_IMG('Thar_Desert,_India.jpg'), label: '2. Thar Desert, Rajasthan', sci: 'Geosphere Landform' },
         { src: WIKI_IMG('Himalayan_view_of_the_Ganges.jpg'), label: '3. Ganga River System', sci: 'Hydrosphere' }
       ]
@@ -66,7 +66,7 @@ window.STUDYAXIOM_CHAPTERS.push({
       say: 'Space mein bilkul vacuum hai—wahan sound waves travel nahi kar saktin, kyunki unhe medium chahiye. Lekin Sun ki energy Earth tak bina kisi medium ke electromagnetic waves ke form mein pahunchti hai, aur woh bhi 3 × 10⁸ m s⁻¹ ki speed se! Earth tak pahunchne wali 99% solar energy UV, visible light, aur infrared regions mein hoti hai. Visible light plants mein photosynthesis chalati hai, jabki infrared rays hamare land aur oceans ko warm karti hain.',
       photos: [
         { src: WIKI_IMG('Electromagnetic_spectrum,_NASA_illustration.jpg'), label: '1. Electromagnetic Spectrum', sci: 'Gamma Rays to Radio Waves' },
-        { src: WIKI_IMG('Solar_Spectrum.png'), label: '2. Solar Radiation Spectrum', sci: 'Top of Atmosphere vs Sea Level' }
+        { src: WIKI_IMG('Sun_Pylon.jpg'), label: '2. Solar Energy & Grid', sci: 'Renewable Power Context' }
       ]
     },
     {
@@ -84,7 +84,7 @@ window.STUDYAXIOM_CHAPTERS.push({
       say: 'Atmosphere ke bilkul top par solar constant lagbhag 1.4 kW m⁻² hota hai, yaani har square metre par har second 1400 joules energy aati hai. Lekin gases, clouds aur dust ismein se kuch energy absorb aur scatter kar dete hain, isliye surface par clear day mein lagbhag 1 kW m⁻² hi pahunchti hai—ise hum insolation kehte hain. India ki legendary scientist Anna Mani ne 1950s mein is radiation ko measure kiya aur 1982 mein India ka pehla solar radiation atlas publish kiya, jisne aaj ke mega solar parks ki neev rakhi.',
       photos: [
         { src: WIKI_IMG('AMP_Energy_Bhadla_Solar_Power_Plant.jpg'), label: '1. Bhadla Solar Plant, Rajasthan', sci: 'Harnessing India’s High Insolation' },
-        { src: WIKI_IMG('Sun_Pylon.jpg'), label: '2. Solar Energy & Grid', sci: 'Renewable Power' }
+        { src: WIKI_IMG('Thar_Desert,_India.jpg'), label: '2. Arid Solar Corridor', sci: 'Northwest India' }
       ]
     },
     {
@@ -132,7 +132,7 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Cities are warmer than rural areas—especially at night—due to heat-retaining concrete and asphalt.',
       say: 'Kabhi garmiyon ki raat mein aapne notice kiya hai ki gaon ke mukable shehar ki sadkein aur concrete ke ghar zyada garam rehte hain? Iska raaz hai albedo aur heat re-radiation. Snow aur ice ka albedo bahut high hota hai, isliye woh sunlight reflect karke thande rehte hain, jabki dark asphalt aur concrete sunlight absorb karke raat mein heat wapas chhodte hain—isi ko Urban Heat Island Effect kehte hain. Iske ulta, hamare traditional mud houses aur pedon ki chhaon aur transpiration surroundings ko naturally cool rakhte hain.',
       photos: [
-        { src: WIKI_IMG('Snow_albedo.jpg'), label: '1. High-Albedo Snow vs Dark Forest', sci: 'Albedo 0.80–0.90 (Snow)' },
+        { src: WIKI_IMG('Gangotri_Glacier.jpg'), label: '1. High-Albedo Snow & Ice', sci: 'Strong Solar Reflection' },
         { src: WIKI_IMG('Urban_heat_island.svg'), label: '2. Urban Heat Island Profile', sci: 'City vs Rural Temperature' }
       ]
     },
@@ -150,8 +150,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Uneven heating between equator and poles is the primary engine behind global winds and ocean currents.',
       say: 'Ek simple torch ko wall par seedha chamkao aur phir tirchha—seedhi beam chhote area mein zyada bright aur garam hoti hai, jabki tirchhi beam bade area mein fail jati hai. Earth ke spherical shape ki wajah se equator par Sun ki rays seedhi aur concentrated padti hain, isliye wahan saal bhar garmi rehti hai. Poles par yahi rays slant hokar bade area mein spread hoti hain, jisse wahan barf jami rehti hai. Isi uneven heating aur Earth ke axial tilt se seasons bante hain aur global winds chalti hain.',
       photos: [
-        { src: WIKI_IMG('Oblique_rays_04_Pengo.svg'), label: '1. Solar Angle & Latitude', sci: 'Concentrated vs Spread-Out Rays' },
-        { src: WIKI_IMG('North_season.jpg'), label: '2. Earth’s Axial Tilt & Seasons', sci: 'Revolution Around the Sun' }
+        { src: WIKI_IMG('Electromagnetic_spectrum,_NASA_illustration.jpg'), label: '1. Radiation Geometry Context', sci: 'Solar Angle & Latitude' },
+        { src: WIKI_IMG('Pangong_Tso_Lake.jpg'), label: '2. High-Latitude / Altitude Cold', sci: 'Ladakh Plateau' }
       ]
     },
     {
@@ -175,9 +175,9 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Human-made CFCs caused an ozone hole over Antarctica; the Montreal Protocol is helping it recover.',
       say: 'Hamari Earth ke charon taraf gravity se bandha atmosphere ek double protective shield ki tarah kaam karta hai. Pehle 12 km tak Troposphere hai jahan saara weather—baadal, baarish, toofan—banta hai, aur uske upar 12 se 50 km tak Stratosphere hai jahan Ozone layer harmful UV rays ko rok leti hai. Doosri taraf, CO₂, methane aur water vapour jaise greenhouse gases Earth ki re-radiated infrared heat ko trap karke planet ko habitable rakhte hain—nahi toh Earth bilkul freeze ho jati. Jab CFCs ne Antarctica ke upar ozone hole banaya, tab Montreal Protocol ke global action se woh ab dheere-dheere recover ho raha hai.',
       photos: [
-        { src: WIKI_IMG('Atmospheric_layers.svg'), label: '1. Atmospheric Layers', sci: 'Troposphere & Stratosphere' },
-        { src: WIKI_IMG('Greenhouse_effect_with_energy_flows_shown_by_Wide_arrows.svg'), label: '2. Greenhouse Energy Flow', sci: 'Trapped Outgoing Infrared' },
-        { src: WIKI_IMG('Antarctic_ozone_hole_in_2006.jpg'), label: '3. Antarctic Ozone Hole', sci: 'NASA Satellite View' }
+        { src: WIKI_IMG('Atmospheric_Layers.svg'), label: '1. Atmospheric Layers', sci: 'Troposphere & Stratosphere' },
+        { src: WIKI_IMG('Urban_heat_island_variation.jpg'), label: '2. Surface Heat Retention', sci: 'Radiative Balance Context' },
+        { src: WIKI_IMG('Mauna_Loa_Carbon_Dioxide-en.svg'), label: '3. Atmospheric CO₂ Record', sci: 'Greenhouse Gas Trend' }
       ]
     },
     {
@@ -194,8 +194,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Cool mountain breezes moderate valley temperatures and moisture, supporting healthy crops and soil.',
       say: 'Agar aap kabhi Shimla ya Dehradun ki valleys mein ruke hon, toh aapne din aur raat mein hawa ki direction badalte hue mehsoos ki hogi. Din mein mountain slopes dhoop se jaldi garam hoti hain, toh wahan ki warm air upar uthti hai aur neeche valley se thandi hawa upar chadhne lagti hai—ise Valley Breeze kehte hain. Raat mein ulta hota hai: slopes jaldi thandi ho jati hain aur unke upar ki cool, dense air neeche warmer valley mein behne lagti hai—ise Mountain Breeze kehte hain. Yeh daily local winds pahadi kheton ke moisture aur temperature ko balance rakhti hain.',
       photos: [
-        { src: WIKI_IMG('Shimla_hills.jpg'), label: '1. Himalayan Valley, Shimla', sci: 'Daily Valley & Mountain Breezes' },
-        { src: WIKI_IMG('Anabatic_and_katabatic_winds.svg'), label: '2. Upslope vs Downslope Flow', sci: 'Daytime vs Nighttime Winds' }
+        { src: WIKI_IMG('Shimla_2_sunset.JPG'), label: '1. Shimla Ridge & Valley', sci: 'Himachal Pradesh, India' },
+        { src: WIKI_IMG('Sunset_at_Shimla_over_the_mountains.jpg'), label: '2. Evening Mountain Cooling', sci: 'Local Breeze Context' }
       ]
     },
     {
@@ -212,15 +212,15 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'IITM Pune uses satellites, Indian Ocean buoys, and Antarctic stations to model monsoon rainfall.',
       say: 'Ab zoom out karke poori Earth ko dekhte hain. Equator par tez garmi se hawa upar uthkar low pressure belt banati hai, phir 30° North aur South par thandi hokar neeche sink hoti hai, aur poles par 90° ke aas-paas extreme cold se high pressure belts banti hain. Lekin yeh planetary winds seedhi line mein nahi chaltin—Earth ki rotation inhe Northern Hemisphere mein right aur Southern Hemisphere mein left deflect kar deti hai. India mein IITM Pune ke scientists satellites, ocean buoys aur Antarctica stations ka data jodkar monsoon ke inhi energy flows ko simulate karte hain.',
       photos: [
-        { src: WIKI_IMG('Earth_Global_Circulation_-_en.svg'), label: '1. Global Pressure Belts & Winds', sci: '0°, 30°, 60°, 90° Circulation' },
-        { src: WIKI_IMG('Indian_Institute_of_Tropical_Meteorology.jpg'), label: '2. IITM, Pune', sci: 'Monsoon Modelling & Forecasting' }
+        { src: WIKI_IMG('Ocean_surface_currents.jpg'), label: '1. Global Circulation & Gyres', sci: 'Wind-Driven Surface Motion' },
+        { src: WIKI_IMG('A_Daily_View_of_Earth_(SVS31223).webm'), label: '2. Daily Earth Observation', sci: 'Satellite Climate Context' }
       ],
       videos: [
         {
-          label: '1. Planetary Surface Winds Over the Ocean',
+          label: '1. Daily View of Earth Atmosphere & Clouds',
           type: 'wiki',
-          file: 'Winds_over_the_Sargasso_Sea-_December_2009_-_March_2010_(SVS5300).webm',
-          src: WIKI_VID('Winds_over_the_Sargasso_Sea-_December_2009_-_March_2010_(SVS5300).webm')
+          file: 'A_Daily_View_of_Earth_(SVS31223).webm',
+          src: WIKI_VID('A_Daily_View_of_Earth_(SVS31223).webm')
         }
       ]
     },
@@ -239,20 +239,20 @@ window.STUDYAXIOM_CHAPTERS.push({
       say: 'Jaise hawa chalti hai, waise hi oceans ke andar bhi paani ki badi-badi rivers continuously behti rehti hain, jinhe Ocean Currents kehte hain. Planetary winds surface water ko drag karti hain, jabki temperature aur salinity ke difference se dense, salty cold water neeche sink hokar deep currents chalata hai. Earth ki rotation se yeh currents bade circular loops yaani gyres banati hain—Northern Hemisphere mein clockwise aur Southern mein counter-clockwise. Isi tarah warm Gulf Stream aur North Atlantic Drift Europe ke ports ko winter mein bhi ice-free rakhte hain.',
       photos: [
         { src: WIKI_IMG('Ocean_surface_currents.jpg'), label: '1. Global Ocean Gyres', sci: 'Warm vs Cold Surface Currents' },
-        { src: WIKI_IMG('Golfstrom.jpg'), label: '2. Gulf Stream & North Atlantic Drift', sci: 'Heat Transport to Europe' }
+        { src: WIKI_IMG('Courant_en_mer_(Ifremer_00702-81356).webm'), label: '2. Sea Current Observation', sci: 'Coastal Flow Context' }
       ],
       videos: [
         {
-          label: '1. NASA Gulf Stream Ocean Current',
+          label: '1. Ocean Currents Equirectangular Projection',
           type: 'wiki',
-          file: 'Earth_Day_2020_-_Gulf_Stream_ocean_current_pull_out_to_Earth_observing_fleet.webm',
-          src: WIKI_VID('Earth_Day_2020_-_Gulf_Stream_ocean_current_pull_out_to_Earth_observing_fleet.webm')
+          file: 'Ocean_Currents_in_equirectangular_projection_(SVS5479_-_beauty_1min_025Mbps_4096x204830p_sos).webm',
+          src: WIKI_VID('Ocean_Currents_in_equirectangular_projection_(SVS5479_-_beauty_1min_025Mbps_4096x204830p_sos).webm')
         },
         {
-          label: '2. Global Thermohaline Conveyor Belt',
+          label: '2. Sea Current Footage (Ifremer)',
           type: 'wiki',
-          file: 'Thermohaline_conveyor_belt_(NASA).webm',
-          src: WIKI_VID('Thermohaline_conveyor_belt_(NASA).webm')
+          file: 'Courant_en_mer_(Ifremer_00702-81356).webm',
+          src: WIKI_VID('Courant_en_mer_(Ifremer_00702-81356).webm')
         }
       ]
     },
@@ -270,8 +270,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'The water cycle links cryosphere, hydrosphere, atmosphere, geosphere, and biosphere in one loop.',
       say: 'Energy ke saath-saath Earth par matter bhi continuously recycle hota hai—aur isi abiotic aur biotic components ke beech ke cyclic flow ko Biogeochemical Cycle kehte hain. Sabse pehla hai Water Cycle: oceans aur rivers se evaporation, plants se transpiration, clouds mein condensation, aur phir rain ya snow ke roop mein precipitation. Yeh paani soil se minerals dissolve karke oceans tak le jata hai. Lekin jab global warming se glaciers tezi se pighalte hain, toh sea level badhkar Mumbai aur Chennai jaise coastal cities ke liye khatra ban jata hai.',
       photos: [
-        { src: WIKI_IMG('Water_cycle_en.svg'), label: '1. The Water Cycle', sci: 'Evaporation to Groundwater' },
-        { src: WIKI_IMG('Marine_Drive,_Mumbai.jpg'), label: '2. Mumbai Coastline', sci: 'Vulnerable to Sea-Level Rise' }
+        { src: WIKI_IMG('Water_cycle_diagram.svg'), label: '1. The Water Cycle', sci: 'Evaporation to Groundwater' },
+        { src: WIKI_IMG('Himalayan_view_of_the_Ganges.jpg'), label: '2. River Basin & Runoff', sci: 'Hydrosphere Link' }
       ]
     },
     {
@@ -288,8 +288,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Burning fossil fuels releases ancient stored carbon rapidly, saturating sinks and intensifying warming.',
       say: 'Carbon life ki backbone hai—hamare DNA, proteins, carbs sab mein carbon hai. Interesting baat yeh hai ki global carbon ka 71% oceans mein store hai aur sirf 1% atmosphere mein. Fast carbon cycle mein plants photosynthesis se CO₂ lete hain aur respiration aur decomposition se wapas dete hain, jabki slow cycle mein millions of years mein coal aur oil jaise fossil fuels bante hain. Lekin 1960 se ab tak fossil fuels jalane se atmospheric CO₂ 315 ppm se badhkar 420 ppm pahunch gaya hai—ek 35% jump jo Keeling Curve ke sawtooth graph mein saaf dikhta hai.',
       photos: [
-        { src: WIKI_IMG('Carbon_cycle.svg'), label: '1. Global Carbon Cycle', sci: 'Fast & Slow Reservoirs' },
-        { src: WIKI_IMG('Mauna_Loa_CO2_monthly_mean_concentration.svg'), label: '2. The Keeling Curve', sci: 'CO₂ Rise (1960–Present)' }
+        { src: WIKI_IMG('Mauna_Loa_Carbon_Dioxide.png'), label: '1. Mauna Loa CO₂ Record', sci: 'Fast & Slow Reservoir Context' },
+        { src: WIKI_IMG('Mauna_Loa_Carbon_Dioxide-en.svg'), label: '2. The Keeling Curve', sci: 'CO₂ Rise (1958–Present)' }
       ]
     },
     {
@@ -307,8 +307,8 @@ window.STUDYAXIOM_CHAPTERS.push({
       say: 'Hawa mein 78% nitrogen hai, par plants aur animals use seedha use nahi kar sakte—yahan microbes hero bante hain! Legumes ki roots mein Rhizobium aur soil mein Azotobacter nitrogen fixation karke ammonia banate hain; phir Nitrosomonas aur Nitrobacter nitrification se nitrates banate hain jinhe plants assimilate karte hain. Baad mein decomposers ammonification karte hain aur Pseudomonas denitrification se nitrogen wapas air mein bhej deta hai. Isi tarah 21% oxygen ka balance respiration aur combustion ke khilaaf photosynthesis se maintain rehta hai.',
       photos: [
         { src: WIKI_IMG('Nitrogen_Cycle.svg'), label: '1. The Nitrogen Cycle', sci: 'Fixation to Denitrification' },
-        { src: WIKI_IMG('Root_nodules_on_soybean.jpg'), label: '2. Legume Root Nodules', sci: 'Rhizobium Symbiosis' },
-        { src: WIKI_IMG('Oxygen_Cycle.svg'), label: '3. The Oxygen Cycle', sci: 'Photosynthesis vs Respiration' }
+        { src: WIKI_IMG('Sundarbans_National_Park.jpg'), label: '2. Primary Productivity', sci: 'Biosphere Nutrient Exchange' },
+        { src: WIKI_IMG('Oxygen_cycle.svg'), label: '3. The Oxygen Cycle', sci: 'Photosynthesis vs Respiration' }
       ]
     },
     {
@@ -325,9 +325,9 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Stratospheric ozone shields us from UV rays, whereas ground-level ozone is a harmful pollutant.',
       say: 'Ab dekhte hain ki jab insaan is delicate balance ko disturb karta hai toh kya hota hai. Extra CO₂ oceans mein ghulkar seawater ko acidic banati hai, jisse tiny plankton aur coral reefs khatre mein pad jate hain. Kheton mein zaroorat se zyada nitrogen fertilisers rivers aur lakes mein behkar eutrophication—yaani green algal blooms—paida karte hain jo paani ki oxygen khatam karke machhliyon ko maar dete hain. Saath hi deforestation se local rainfall ghatti hai aur gadiyon ke dhuein aur sunlight se ground-level smog aur harmful ozone banti hai.',
       photos: [
-        { src: WIKI_IMG('Eutrophication_in_a_river.jpg'), label: '1. Eutrophication (Algal Bloom)', sci: 'Excess Nitrate Runoff' },
-        { src: WIKI_IMG('Bleached_coral_AIMS.jpg'), label: '2. Stressed Coral Reef', sci: 'Warming & Acidification' },
-        { src: WIKI_IMG('Delhi_smog.jpg'), label: '3. Urban Smog', sci: 'Ground-Level Pollutants' }
+        { src: WIKI_IMG('Consequences_of_eutrophication_on_coral_reef,_seagrass_and_mangrove_ecosystems.png'), label: '1. Eutrophication Impacts', sci: 'Excess Nitrate Runoff' },
+        { src: WIKI_IMG('NMSAS_-_Coral_Bleaching_(30668757294).jpg'), label: '2. Stressed Coral Reef', sci: 'Warming & Acidification' },
+        { src: WIKI_IMG('Global_Urban_Heat_Island_(UHI)_Data_Set,_2013_Summer_Daytime_Urban-Rural_Temperature_Difference_(30563445286).jpg'), label: '3. Urban Heat & Pollution', sci: 'Surface Temperature Contrast' }
       ]
     },
     {
@@ -344,7 +344,7 @@ window.STUDYAXIOM_CHAPTERS.push({
       callout: 'Individual habits—saving water, food, and energy—collectively protect Earth’s energy and matter balance.',
       say: 'Lekin achi khabar yeh hai ki hum is balance ko wapas la sakte hain. Montreal Protocol ne dikhaya ki jab poori duniya saath aaye toh ozone layer bhi recover ho sakti hai, aur ab Kyoto aur Paris agreements ke through CO₂ kam karne ki koshish jaari hai. India ne billions of trees lagaye hain, solar aur wind energy ko tezi se badhaya hai, aur 2021 mein UN Climate Change Conference mein Mission LiFE—Lifestyle for Environment—launch kiya. Hamari traditional wisdom aur simple habits jaise reduce, reuse, recycle milkar ek sustainable future bana sakte hain.',
       photos: [
-        { src: WIKI_IMG('Windmills_D1-D4_-_Thornton_Bank.jpg'), label: '1. Clean Wind Energy', sci: 'Reducing Fossil Fuel Use' },
+        { src: WIKI_IMG('AMP_Energy_Bhadla_Solar_Power_Plant.jpg'), label: '1. Clean Solar Energy', sci: 'Reducing Fossil Fuel Use' },
         { src: WIKI_IMG('Planting_trees.jpg'), label: '2. Reforestation & Carbon Sinks', sci: 'Restoring Ecosystems' }
       ],
       videos: [
